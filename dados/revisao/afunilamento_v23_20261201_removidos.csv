@@ -1,0 +1,59 @@
+﻿id;titulo;ano;buscas;decisao_f1;decisao_f2;criterio_f2;observacao;escopo_v23;motivo_v23
+R0047;Exploring Covert Third-party Identifiers through External Storage in the Android New Era;2024;S1|S2;I;I;;;não;recuperado só por strings de questões retiradas: S1, S2
+R0092;Opportunistic Permission Exploitation of Third-Party Libraries in Android Apps;2026;S1|S2;I;I;;;não;recuperado só por strings de questões retiradas: S1, S2
+R0097;Plug and Analyze: Usable Dynamic Taint Tracker for Android Apps;2022;S2|S1|S2;T;;;;não;recuperado só por strings de questões retiradas: S1, S2
+R0119;The Price to Play: A Privacy Analysis of Free and Paid Games in the Android Ecosystem;2022;S1|S2;I;;;;não;recuperado só por strings de questões retiradas: S1, S2
+R0134;A Comprehensive Study on Third-Party User Tracking in Mobile Applications;2023;S2;I;;;;não;recuperado só por strings de questões retiradas: S2
+R0136;A fait accompli? An empirical study into the absence of consent to third-party tracking in Android apps;2021;S2;I;I;;;não;recuperado só por strings de questões retiradas: S2
+R0139;A look at the security and privacy of Fitbit as a health activity tracker;2019;S2;T;;;;não;recuperado só por strings de questões retiradas: S2
+R0159;An Analysis of Web Tracking Domains in Mobile Applications;2021;S2;I;;;;não;recuperado só por strings de questões retiradas: S2
+R0163;Analysis of Permissions and Trackers in Android Apps Targeting Children Under Thirteen;2025;S2;I;;;;não;recuperado só por strings de questões retiradas: S2
+R0165;ANDetect: A Third-party Ad Network Libraries Detection Framework for Android Applications;2023;S2;I;;;;não;recuperado só por strings de questões retiradas: S2
+R0168;Apps, Trackers, Privacy, and Regulators A Global Study of the Mobile Tracking Ecosystem;2018;S2;I;I;;;não;recuperado só por strings de questões retiradas: S2
+R0178;Before and after GDPR: Tracking in mobile apps;2021;S2;I;I;;;não;recuperado só por strings de questões retiradas: S2
+R0180;BreakMi: Reversing, Exploiting and Fixing Xiaomi Fitness Tracking Ecosystem;2022;S2;T;;;;não;recuperado só por strings de questões retiradas: S2
+R0184;Characterizing Location-based Mobile Tracking in Mobile Ad Networks;2019;S2|S2;I;I;;;não;recuperado só por strings de questões retiradas: S2
+R0193;COVID-19 One Year on-Security and Privacy Review of Contact Tracing Mobile Apps;2021;S2;I;;;;não;recuperado só por strings de questões retiradas: S2
+R0226;Empirical security and privacy analysis of mobile symptom checking apps on google play;2021;S2;I;;;;não;recuperado só por strings de questões retiradas: S2
+R0238;Exploring the Eastern Frontier: A First Look at Mobile App Tracking in China;2020;S2;I;;;;não;recuperado só por strings de questões retiradas: S2
+R0240;Facilitating Experimental Privacy Research with APT: The Android Privacy Tracker;2026;S2|S2;T;;;;não;recuperado só por strings de questões retiradas: S2
+R0243;Fingerprinting SDKs for Mobile Apps and Where to Find Them: Understanding the Market for Device Fingerprinting;2025;S2;I;;;;não;recuperado só por strings de questões retiradas: S2
+R0249;Freely Given Consent?: Studying Consent Notice of Third-Party Tracking and Its Violations of GDPR in Android Apps;2022;S2;I;I;;;não;recuperado só por strings de questões retiradas: S2
+R0260;Heimdall: Illuminating the hidden depths of third-party tracking in android applications;2020;S2|S2;I;;;;não;recuperado só por strings de questões retiradas: S2
+R0275;Intimate Data Sharing: Enhancing Transparency and Control in Fertility Tracking;2025;S2;T;;;;não;recuperado só por strings de questões retiradas: S2
+R0292;Measuring third-party tracker power across web and mobile;2018;S2;I;I;;;não;recuperado só por strings de questões retiradas: S2
+R0295;MHealth wearables and smartphone health tracking apps: A changing privacy landscape;2021;S2;T;;;;não;recuperado só por strings de questões retiradas: S2
+R0308;No Salvation from Trackers: Privacy Analysis of Religious Websites and Mobile Apps;2023;S2;I;;;;não;recuperado só por strings de questões retiradas: S2
+R0329;Privacy Assessment of Fitness Tracker Devices;2020;S2|S2;T;;;;não;recuperado só por strings de questões retiradas: S2
+R0333;Privacy issues in Android applications: the cases of GPS navigators and fitness trackers;2022;S2;I;;;;não;recuperado só por strings de questões retiradas: S2
+R0337;Privacy risk analysis and mitigation of analytics libraries in the android ecosystem;2020;S2|S2;I;;;;não;recuperado só por strings de questões retiradas: S2
+R0339;Readability and Accessibility of Terms of Service and Privacy Policies for Menstruation-Tracking Smartphone Applications;2020;S2;T;;;;não;recuperado só por strings de questões retiradas: S2
+R0376;Third party tracking in the mobile ecosystem;2018;S2;I;I;;;não;recuperado só por strings de questões retiradas: S2
+R0382;Tracking the Trackers: ‘Menstruapp’ Privacy Policies Following the Dobbs Decision;2024;S2;T;;;;não;recuperado só por strings de questões retiradas: S2
+R0383;"""Tracking the Trackers"" of children's first personal data in mobile applications: Using static analysis and privacy policy evaluation to explore the data-sharing capabilities and practices of baby apps";2025;S2;I;;;;não;recuperado só por strings de questões retiradas: S2
+R0399;Using ad-related network behavior to distinguish ad libraries;2018;S2;I;E;EC8;Su et al. (2018): distingue bibliotecas de anúncio pelo comportamento de rede;não;recuperado só por strings de questões retiradas: S2
+R0412;Withdrawing is believing? Detecting Inconsistencies between Withdrawal Choices and Third-party Data Collections in Mobile Apps;2024;S1|S2|S2;I;;;;não;recuperado só por strings de questões retiradas: S1, S2
+R0414;WTDetect: a third-party website tracking detection framework for android applications;2025;S2;I;E;EC8;Liu et al. (2025): arcabouço para detectar rastreamento de sites em aplicativos;não;recuperado só por strings de questões retiradas: S2
+R0667;A document analysis of international data transfer terms in smartwatch privacy policies: inadequacies and recommendations for improvements;2026;S5b;I;;;;não;recuperado só por strings de questões retiradas: S5b
+R0668;A Māori data governance assessment of the NZ COVID Tracer app;2024;S5b;I;I;;;não;recuperado só por strings de questões retiradas: S5b
+R0676;Analyzing the essential attributes of nationally issued COVID-19 contact tracing apps: Open-source intelligence approach and content analysis;2021;S5a;I;;;;não;recuperado só por strings de questões retiradas: S5a
+R0681;Between surveillance and technological solutionism: A critique of privacy-preserving apps for COVID-19 contact-tracing;2024;S5b;T;;;;não;recuperado só por strings de questões retiradas: S5b
+R0690;COVID-19 and the Data Governance Gap;2023;S5b;T;;;;não;recuperado só por strings de questões retiradas: S5b
+R0691;Data is different, and that’s why the world needs a new approach to governing cross-border data flows;2019;S5b;T;;;;não;recuperado só por strings de questões retiradas: S5b
+R0693;Data practices in apps from Brazil: What do privacy policies inform us about?;2023;S5a|SOL3;I;I;;;não;recuperado só por strings de questões retiradas: S5a, SOL3
+R0699;Digital sovereignty or sovereignism? Investigating the political discourse on digital contact tracing apps in France;2024;S5b;T;;;;não;recuperado só por strings de questões retiradas: S5b
+R0705;Extraction-by-design: Auditing infrastructures of datafication in baby-tracking apps;2026;S5b;I;I;;;não;recuperado só por strings de questões retiradas: S5b
+R0716;Is It a Trap? A Large-scale Empirical Study And Comprehensive Assessment of Online Automated Privacy Policy Generators for Mobile Apps;2024;S5a;I;;;;não;recuperado só por strings de questões retiradas: S5a
+R0743;Smart Pandemic Surveillance?: A Neo-Materialist Analysis of the “Monitora Covid-19” Application in Brazil;2022;S5a;I;I;;;não;recuperado só por strings de questões retiradas: S5a
+R1121;Security and Privacy Analysis of Wearable Health Device;2020;S2;T;;;;não;recuperado só por strings de questões retiradas: S2
+R1145;Studying Ad Library Integration Strategies of Top Free-to-Download Apps;2022;S2;I;I;;;não;recuperado só por strings de questões retiradas: S2
+R1189;User-centered representation of data flows in mHealth applications;2023;S2;T;;;;não;recuperado só por strings de questões retiradas: S2
+R1228;Limites do controle do empregado em teletrabalho : direitos da personalidade e aplicação da Lei Geral de Proteção de Dados Pessoais (LGPD);2022;BDTD2;T;;;;não;recuperado só por strings de questões retiradas: BDTD2
+R1234;Proteção de dados e concorrência nas plataformas digitais: uma análise comparativa entre Alemanha e Brasil a partir do caso Facebook - Case B6-22/16;2024;BDTD2;T;;;;não;recuperado só por strings de questões retiradas: BDTD2
+R1237;Whatsapp na escola e a lei geral de proteção de dados pessoais (LGPD);2025;BDTD2;T;;;;não;recuperado só por strings de questões retiradas: BDTD2
+R1238;Adequa: Processo para Adequação de Sistemas à Lei Geral de Proteção de Dados Pessoais (LGPD);2023;SOL3;T;;;;não;recuperado só por strings de questões retiradas: SOL3
+R1239;Avaliação dos Termos de Uso, Política de Privacidade e Coleta de Dados do Conecte SUS;2022;SOL3;I;E;EC6;;não;recuperado só por strings de questões retiradas: SOL3
+R1241;Desafios do Tratamento de Dados da LGPD em Aplicações Web;2024;SOL3;T;;;;não;recuperado só por strings de questões retiradas: SOL3
+R1245;Information System for Scheduling 4.0: Characterization, UX and LGPD;2023;SOL3;T;;;;não;recuperado só por strings de questões retiradas: SOL3
+R1246;Modelagem de ameaças à privacidade e à segurança em aplicativos móveis: uma abordagem orientada à LGPD;2026;SOL3;T;;;;não;recuperado só por strings de questões retiradas: SOL3
+R1247;Privacy and Security in Smartphones: Usability Barriers, Behavioral Nudges, and Compliance with the LGPD;2025;SOL3;T;;;;não;recuperado só por strings de questões retiradas: SOL3

@@ -767,31 +767,53 @@ notas(s, "Para a literatura, fiz uma revisão sistemática, uma busca planejada 
 s = nova(13, "3.11 Cronograma do Capstone II")
 barra_titulo(s, "CRONOGRAMA DO CAPSTONE II (2027.1)", num="3.11")
 meses = ["Fev", "Mar", "Abr", "Mai", "Jun"]
-XL, WL, XM, WM, XP = 0.9, 3.05, 4.05, 1.08, 9.55
-WP = 12.45 - XP
-YC, HL = 1.95, 0.54
-forma(s, XL, YC, 12.45 - XL, 0.42, NAVY)
-texto(s, XL + 0.12, YC, WL, 0.42, [P("Etapa", 15, True, WHITE)], anchor="m")
+# colunas: etapa, o que será feito (Tabela 5 do texto), meses e produto
+# a tabela começa à direita do logo do IDP, que ocupa o canto inferior esquerdo do fundo
+XL, XA, XM, WM, XP, XF = 1.15, 3.2, 7.75, 0.62, 10.85, 12.85
+YC, HC, HL = 1.78, 0.4, 0.6
+forma(s, XL, YC, XF - XL, HC, NAVY)
+for x0, x1, cab in [(XL, XA, "Etapa"), (XA, XM, "O que será feito"), (XP, XF, "Produto")]:
+    texto(s, x0 + 0.1, YC, x1 - x0 - 0.15, HC, [P(cab, 13, True, WHITE)], anchor="m")
 for k, m in enumerate(meses):
-    texto(s, XM + k * WM, YC, WM, 0.42, [P(m, 15, True, WHITE, "c")], anchor="m")
-texto(s, XP + 0.12, YC, WP - 0.12, 0.42, [P("Produto", 15, True, WHITE)], anchor="m")
-crono = [("Revisão sistemática", 0, 1, "Estudos incluídos; κ de Cohen"),
-         ("1. Seleção dos aplicativos", 0, 1, "Lista final e plano de análise"),
-         ("2 e 3. Pacotes e detecção", 1, 2, "Pares aplicativo–SDK; κ de Fleiss"),
-         ("4. Declarações", 1, 3, "Matriz de declarações"),
-         ("5. Tráfego no emulador", 2, 3, "Destinos e países"),
-         ("6. Análise e teste da H1", 3, 4, "Resultado do teste da H1"),
-         ("Redação e defesa", 4, 5, "Texto final e defesa")]
+    texto(s, XM + k * WM, YC, WM, HC, [P(m, 13, True, WHITE, "c")], anchor="m")
+crono = [
+    ("Revisão sistemática", 0, 1,
+     "Ler os 113 registros em aberto; reler na íntegra as 26 decisões não confirmadas; fazer a bola de neve; reclassificar às cegas os 32 registros da amostra",
+     "Estudos incluídos e κ de Cohen da triagem"),
+    ("1. Seleção dos aplicativos", 0, 1,
+     "Revisar os 376 aplicativos pelo nome jurídico; testar o download em cinco aplicativos e a captura no emulador; definir com o orientador o detector principal e as regras",
+     "Lista final e plano de análise registrado antes da coleta"),
+    ("2 e 3. Pacotes e detecção", 1, 2,
+     "Baixar a versão atual de cada aplicativo e, quando houver, a do AndroZoo; rodar os três detectores; calcular o κ de Fleiss",
+     "Pacotes com hash; pares aplicativo–SDK; concordância"),
+    ("4. Declarações", 1, 3,
+     "Ler a política de privacidade e a seção “Segurança dos dados” de cada aplicativo e classificar cada par nas cinco situações",
+     "Matriz de declarações por par aplicativo–SDK"),
+    ("5. Tráfego no emulador", 2, 3,
+     "Executar a subamostra no emulador, sem login, registrando o tráfego e os casos bloqueados",
+     "Destinos, países e se estão declarados"),
+    ("6. Análise e teste da H1", 3, 4,
+     "Contar os pares sem declaração compatível, calcular as proporções e decidir sobre a H1 (patamar de 10%); resultados por esfera; comunicar achados graves",
+     "Resultado do teste da H1 e tabelas da discussão"),
+    ("Redação e defesa", 4, 5,
+     "Escrever os resultados e a discussão à luz da LGPD; publicar o conjunto de dados e os scripts; apresentar à banca",
+     "Texto final, conjunto de dados e defesa"),
+]
 for i in range(len(crono)):
-    forma(s, XL, YC + 0.42 + i * HL, 12.45 - XL, HL, PALE if i % 2 == 0 else WHITE)
+    forma(s, XL, YC + HC + i * HL, XF - XL, HL, PALE if i % 2 == 0 else WHITE)
 for k in range(6):
-    forma(s, XM + k * WM - 0.005, YC + 0.42, 0.01, HL * len(crono), SILVER)
-for i, (et, ini, fim, prod) in enumerate(crono):
-    y0 = YC + 0.42 + i * HL
-    texto(s, XL + 0.12, y0, WL, HL, [P(et, 15, True, NAVY)], anchor="m")
-    barra = forma(s, XM + ini * WM + 0.06, y0 + 0.12, (fim - ini) * WM - 0.12, HL - 0.24, MID if i == 0 else NAVY, MSO_SHAPE.ROUNDED_RECTANGLE)
+    forma(s, XM + k * WM - 0.005, YC + HC, 0.01, HL * len(crono), SILVER)
+for i, (et, ini, fim, oque, prod) in enumerate(crono):
+    y0 = YC + HC + i * HL
+    texto(s, XL + 0.1, y0, XA - XL - 0.15, HL, [P(et, 13, True, NAVY, spacing=0.95)], anchor="m")
+    texto(s, XA + 0.1, y0, XM - XA - 0.2, HL, [P(oque, 11, False, DARK, spacing=0.95)], anchor="m")
+    barra = forma(s, XM + ini * WM + 0.05, y0 + 0.2, (fim - ini) * WM - 0.1, HL - 0.4, MID if i == 0 else NAVY, MSO_SHAPE.ROUNDED_RECTANGLE)
     barra.adjustments[0] = 0.5
-    texto(s, XP + 0.12, y0, WP - 0.12, HL, [P(prod, 14, False, DARK)], anchor="m")
+    texto(s, XP + 0.1, y0, XF - XP - 0.15, HL, [P(prod, 11, False, DARK, spacing=0.95)], anchor="m")
+texto(s, 1.45, YC + HC + len(crono) * HL + 0.1, XF - 1.45, 0.3,   # à direita do logo
+      [R([("Marcos: ", 12, True, NAVY),
+          ("plano de análise registrado antes da coleta (fev) · concordância dos três detectores (mar) · "
+           "decisão sobre a H1, com o patamar de 10% (mai) · defesa (jun)", 12, False, GREY)])])
 notas(s, "A execução fica para o Capstone II. Em fevereiro, termino a revisão e reviso a lista de aplicativos, testando o download e o emulador. Em março, baixo os pacotes e rodo os detectores. Entre março e abril, classifico as declarações. Em abril, registro o tráfego da subamostra no emulador. Em maio, faço a análise e decido sobre a hipótese, avisando os órgãos se houver achado grave. Em junho, escrevo, publico os dados e defendo.")
 
 # ================================================================ 4 RESULTADOS E DISCUSSÃO

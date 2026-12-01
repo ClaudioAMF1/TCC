@@ -378,7 +378,7 @@ def escala_landis(sl, x, y, w, marcas=(), limiar=True, h=0.5):
 
 COLA = [
     "COLA PARA AS PERGUNTAS (não é para ler em voz alta).",
-    "Números: 590 aplicativos achados, 396 candidatos e 376 oficiais (85 federais, 199 estaduais, 92 municipais) · AndroZoo: 92 de 396 (23,2%), contra 160 de 190 comerciais (84,2%) · piloto: 75%, 95% e 80% com rastreador; κ 0,52, ou 0,69 sem os 88 possíveis falsos positivos do B · políticas acessíveis: 323 de 396 (81,6%) · nenhum dos 376 declara anúncios na Google Play, contra 33,2% dos 190 comerciais · revisão: 396 resultados, 312 sem repetidos, 148 à leitura completa, 35 lidos, 31 propostas de inclusão (8 já confirmadas) e 113 em aberto.",
+    "Números: 590 aplicativos achados, 396 candidatos e 376 oficiais (85 federais, 199 estaduais, 92 municipais) · AndroZoo: 92 de 396 (23,2%), contra 160 de 190 comerciais (84,2%) · piloto: 75%, 95% e 80% com rastreador; κ 0,52, ou 0,69 sem os 88 possíveis falsos positivos do B · políticas acessíveis: 323 de 396 (81,6%) · nenhum dos 376 declara anúncios na Google Play, contra 33,2% dos 190 comerciais · revisão: 396 resultados, 312 sem repetidos; na triagem por título e resumo, 161 excluídos, 3 revisões para a bola de neve e 148 selecionados: 97 com indicação de inclusão, que vão direto para a leitura completa, e 51 com dúvida, que passam antes por uma segunda triagem (fevereiro).",
     "Por que 10%? Fica bem abaixo da literatura (Andow 42,4%; Samarasinghe 27%), que conta aplicativos; eu conto pares, então é um patamar conservador. Se ficar abaixo, não dá para dizer que o governo é mais transparente que nos outros estudos, só que ficou abaixo do meu patamar. Não é limite da LGPD.",
     "Por que decidir pela proporção, e não pelo intervalo de confiança? Porque analiso todos os aplicativos oficiais, e não uma amostra. O intervalo mostra a precisão e entra como ressalva se incluir os 10%.",
     "Onde a LGPD obriga o órgão a declarar? Transparência (Art. 6º, VI); informação sobre o uso compartilhado e a finalidade (Art. 9º, V); e, no poder público, informar a previsão legal, a finalidade e as práticas, em veículos de fácil acesso (Art. 23, I). A lei não exige o nome do SDK; exige informar o tratamento e o compartilhamento.",
@@ -389,8 +389,9 @@ COLA = [
     "Ter o SDK no aplicativo prova que dados foram enviados? Não. O envio só é observado na análise de tráfego de uma parte dos aplicativos.",
     "Quais são os riscos? Bloqueio do download na Google Play (teste em cinco aplicativos em fevereiro); aplicativo que não roda no emulador (motivo registrado e proporção reportada); κ instável com prevalência alta (reporto também as concordâncias positiva e negativa); política genérica (as cinco situações da classificação); achado grave (comunicação prévia ao órgão e, se couber, ao CTIR Gov e à ANPD, com o orientador).",
     "Por que a revisão caiu de 1.531 para 396? Exigi um termo do tema no título, comecei em 2018, quando o GDPR passou a valer e a LGPD foi sancionada, e tirei a questão sobre detecção de bibliotecas, que ficou como fundo no referencial. Os estudos de controle dentro desse escopo continuaram sendo achados.",
-    "Você leu todos os artigos? Não. A leitura completa está em andamento: já confirmei parte das decisões lendo o texto inteiro e termino o restante em fevereiro, antes de qualquer resultado.",
-    "Por que 64 referências? São 36 artigos sobre o tema (31 deles da revisão sistemática) e 28 de leis, guias da ANPD, documentação da Google Play, ferramentas e métodos (estatística e protocolo da revisão).",
+    "Você já leu os artigos da revisão? Ainda não. Fiz as buscas e a triagem por título e resumo, que selecionou 148 registros. No Capstone II, em fevereiro, os 51 com dúvida passam por uma segunda triagem, pela introdução e pela conclusão, e a leitura completa começa pelos 97 com indicação de inclusão, antes de qualquer resultado.",
+    "Quantos estudos você espera incluir? Ainda não dá para dizer: o número sai da segunda triagem e da leitura completa, com os critérios do protocolo. Por isso o fluxograma só tem contagens até a triagem.",
+    "Por que 64 referências? São 36 artigos sobre o tema (31 deles estão entre os 148 registros selecionados pela revisão sistemática) e 28 de leis, guias da ANPD, documentação da Google Play, ferramentas e métodos (estatística e protocolo da revisão).",
     "De onde vêm as figuras? Dos artigos citados, de acesso aberto, com a fonte embaixo de cada uma: Kollnig et al. (2021 e 2022), Andow et al. (2020) e Zhan et al. (2022). O gráfico das empresas de rastreamento é refeito a partir da Tabela 1 de Binns et al. (2018).",
     "Por que o texto mudou de formato? A disciplina pede o modelo LaTeX do Capstone do IDP: cinco seções e citações numeradas no padrão IEEE. O conteúdo é o mesmo; os resultados da preparação passaram para a seção de resultados.",
     "Se não souber: “Isso ainda não medi; está previsto para o Capstone II.”",
@@ -538,7 +539,7 @@ notas(s, "A pesquisa tem uma hipótese só, construída a partir da literatura. 
 
 # ================================================================ 2 REVISÃO BIBLIOGRÁFICA
 divisoria("2", "REVISÃO BIBLIOGRÁFICA", [("2.1", "Fundamentação teórica"), ("2.2", "Trabalhos correlatos e o que eles mostram"),
-                                         ("2.2.4", "Revisão sistemática: lacuna e contribuição")])
+                                         ("2.2.4", "Lacuna e contribuição")])
 
 # ---------------------------------------------------------------- 2.1 fundamentação (fundo 13)
 s = nova(13, "2.1 Fundamentação teórica")
@@ -612,7 +613,7 @@ notas(s, "Algumas figuras desses estudos resumem o ponto. À esquerda, Kollnig e
 # ---------------------------------------------------------------- 2.2.4 lacuna e contribuição (fundo 13)
 s = nova(13, "2.2.4 Lacuna e contribuição")
 barra_titulo(s, "LACUNA E CONTRIBUIÇÃO", num="2.2.4")
-texto(s, 0.9, 1.85, 11.6, 0.35, [P("A partir dos 31 estudos com proposta de inclusão na revisão sistemática", 16, False, GREY)])
+texto(s, 0.9, 1.85, 11.6, 0.35, [P("A partir dos trabalhos correlatos e dos registros selecionados pela revisão sistemática", 16, False, GREY)])
 colunas = [("O que já existe", SILVER, DARK), ("O que falta", MID, WHITE), ("O que este TCC faz", NAVY, WHITE)]
 X0, CW, GAP = 2.95, 2.95, 0.4
 for j, (cab, cor, ctx) in enumerate(colunas):
@@ -778,7 +779,7 @@ for k, m in enumerate(meses):
     texto(s, XM + k * WM, YC, WM, HC, [P(m, 13, True, WHITE, "c")], anchor="m")
 crono = [
     ("Revisão sistemática", 0, 1,
-     "Ler os 113 registros em aberto; reler na íntegra as 26 decisões não confirmadas; fazer a bola de neve; reclassificar às cegas os 32 registros da amostra",
+     "Segunda triagem dos 51 com dúvida; ler na íntegra os 97 com indicação de inclusão e os mantidos; avaliar a qualidade; bola de neve; reclassificar às cegas 32 registros",
      "Estudos incluídos e κ de Cohen da triagem"),
     ("1. Seleção dos aplicativos", 0, 1,
      "Revisar os 376 aplicativos pelo nome jurídico; testar o download em cinco aplicativos e a captura no emulador; definir com o orientador o detector principal e as regras",
@@ -883,20 +884,26 @@ notas(s, "No piloto, testei três detectores em 20 pacotes. O A procura no códi
 
 # ---------------------------------------------------------------- 4.1.5 andamento da revisão (fundo 13)
 s = nova(13, "4.1.5 Andamento da revisão sistemática")
-barra_titulo(s, "ANDAMENTO DA REVISÃO SISTEMÁTICA", num="4.1.5", sub="Fluxo parcial, no formato do PRISMA 2020")
-fluxo = [(396, "registros nas 15 buscas"), (312, "sem duplicatas, triados por título e resumo"), (148, "encaminhados à leitura completa"),
-         (35, "textos lidos até agora"), (31, "propostas de inclusão (8 já confirmadas)")]
+barra_titulo(s, "ANDAMENTO DA REVISÃO SISTEMÁTICA", num="4.1.5", sub="Fluxo até a triagem, no formato do PRISMA 2020")
+fluxo = [(396, "registros nas 15 buscas"), (312, "sem duplicatas, triados por título e resumo"),
+         (148, "selecionados na triagem"), (97, "com indicação de inclusão: a leitura completa começa por eles")]
 for k, (v, txt) in enumerate(fluxo):
-    y0 = 2.4 + k * 0.78
+    y0 = 2.35 + k * 0.68
     wb = max(1.25, 4.2 * v / 396)
-    forma(s, 0.9, y0, wb, 0.66, NAVY if k == 4 else (MID if k else PALE))
-    texto(s, 0.9, y0, 1.25, 0.66, [P(str(v), 22, True, NAVY if k == 0 else WHITE, "c")], anchor="m")
-    texto(s, 0.9 + wb + 0.15, y0, 6.2 - wb - 0.15, 0.66, [P(txt, 14, False, DARK, spacing=0.95)], anchor="m")
-texto(s, 7.55, 2.3, 4.9, 0.32, [P("31 PROPOSTAS POR QUESTÃO DA REVISÃO", 13, True, MID)])
-barras(s, 7.4, 2.62, 5.1, 2.75, ["QR1", "QR2", "QR3", "QR4"], [11, 8, 10, 2], [NAVY, NAVY, NAVY, MID], ["11", "8", "10", "2"],
-       horizontal=False, maximo=13.5, tam_cat=15, tam_rot=16, gap=60)
-texto(s, 7.55, 5.42, 4.9, 0.95, [P("QR1: rastreadores e envio a terceiros · QR2: declarado × feito · QR3: governo, inclusive COVID-19 · QR4: Brasil, LGPD e transferência internacional. 113 registros em aberto, para fevereiro.", 12, False, GREY, spacing=1.0)])
-notas(s, "Na revisão, as buscas trouxeram 396 resultados, 312 sem repetidos, e 148 seguiram para a leitura completa. Já li 35, e 31 receberam proposta de inclusão, distribuídas nas quatro questões da revisão. Os 113 restantes ficam para fevereiro.")
+    forma(s, 0.9, y0, wb, 0.58, NAVY if k == 3 else (MID if k else PALE))
+    texto(s, 0.9, y0, 1.25, 0.58, [P(str(v), 22, True, NAVY if k == 0 else WHITE, "c")], anchor="m")
+    texto(s, 0.9 + wb + 0.15, y0, 6.2 - wb - 0.15, 0.58, [P(txt, 14, False, DARK, spacing=0.95)], anchor="m")
+forma(s, 0.9, 5.12, 5.75, 1.0, PALE)
+texto(s, 1.08, 5.12, 5.45, 1.0, [R([("Próximas etapas (Capstone II): ", 14, True, NAVY),
+                                    ("1) segunda triagem dos 51 com dúvida, pela introdução e pela conclusão; "
+                                     "2) leitura completa e avaliação de qualidade, que definem os estudos incluídos.", 14, False, DARK)],
+                                   spacing=0.95)], anchor="m")
+texto(s, 7.55, 2.3, 4.9, 0.32, [P("RESULTADO DA TRIAGEM (312 REGISTROS)", 13, True, MID)])
+barras(s, 7.3, 2.62, 5.2, 2.75, ["Excluídos", "Selecionados (I)", "Selecionados (T)", "Revisões"], [161, 97, 51, 3],
+       [SILVER, NAVY, MID, GREY], ["161", "97", "51", "3"], maximo=200, tam_cat=13, tam_rot=14, gap=45)
+texto(s, 7.55, 5.42, 4.9, 0.95, [P("Triagem por título e resumo. I: indicação de inclusão; T: com dúvida; revisões: reservadas para a bola de neve. "
+                                   "A segunda triagem e a leitura completa ficam para o Capstone II.", 12, False, GREY, spacing=1.0)])
+notas(s, "Na revisão, fiz as buscas e a triagem. As buscas trouxeram 396 resultados, 312 sem repetidos. Pelo título e pelo resumo, excluí 161, separei 3 revisões para a bola de neve e selecionei 148: 97 com indicação de inclusão e 51 com dúvida. No Capstone II, os 51 com dúvida passam por uma segunda triagem, e a leitura completa começa pelos 97; ela e a avaliação de qualidade definem os estudos incluídos.")
 
 # ---------------------------------------------------------------- 4.2 e 4.3 resultados esperados e limitações (fundo 13)
 s = nova(13, "4.2 e 4.3 Resultados esperados e limitações")

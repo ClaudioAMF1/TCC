@@ -28,7 +28,7 @@ Na verificação de viabilidade, feita antes de qualquer download, 323 dos 396 c
 
 \subsubsecao{Andamento da revisão sistemática}\label{sec:res-revisao}
 
-As 15 buscas, com as restrições aplicadas às exportações de 6 de novembro de 2026, somam 396 registros; sem as 84 duplicatas, restam 312. A triagem por título e resumo excluiu 161, reservou 3 revisões para a bola de neve e encaminhou 148 à leitura completa. Dos 148, 35 tiveram o texto lido: 31 receberam proposta de inclusão, 3 de exclusão e 1 segue em aberto, por dúvida de escopo. Uma quarta exclusão foi proposta para a versão preliminar de um estudo cuja versão ampliada está entre os lidos. Das 35 decisões propostas, 31 de inclusão e 4 de exclusão, 9 (8 e 1) foram confirmadas em 21 de novembro, com leitura integral e avaliação de qualidade. As outras 26 decisões e os 113 registros ainda em aberto, a maioria sem texto obtido, ficam para o início do Projeto Capstone II; os textos que continuarem indisponíveis serão relatados como não recuperados. A Figura~\ref{fig:prisma} resume o fluxo.
+As 15 buscas, com as restrições aplicadas às exportações de 6 de novembro de 2026, somam 396 registros; sem as 84 duplicatas, restam 312. A triagem por título e resumo excluiu 161, reservou 3 revisões para a bola de neve e selecionou 148: 97 com indicação de inclusão e 51 com dúvida. No Projeto Capstone II, os 51 com dúvida passarão por uma segunda triagem, pela introdução e pela conclusão; a leitura completa começará pelos 97 com indicação de inclusão e incluirá os registros mantidos na segunda triagem; e os estudos incluídos terão a qualidade avaliada e serão o ponto de partida da bola de neve (Tabela~\ref{tab:cronograma}). Os textos que não forem obtidos serão relatados como não recuperados. A Figura~\ref{fig:prisma} mostra as etapas concluídas e as previstas.
 
 \begin{figure}[htbp]
 \centering
@@ -42,23 +42,22 @@ As 15 buscas, com as restrições aplicadas às exportações de 6 de novembro d
 \node[lateral, right=of id] (dup) {Duplicatas removidas (n = 84)};
 \node[caixa, below=of id] (tri) {Registros triados por título, resumo e palavras-chave (n = 312)};
 \node[lateral, right=of tri] (exc1) {Excluídos (n = 161): IC1~56; EC3~43; EC5~41; EC2~17; EC4~2; EC1~1; EC6~1\\Revisões reservadas para a bola de neve (n = 3)};
-\node[caixa, below=of tri, yshift=-7mm] (busca) {Encaminhados à avaliação integral (n = 148): 97 I e 51 T da triagem};
-\node[lateral, right=of busca] (nr) {Em aberto (n = 113): 60 sem texto; 1 versão divergente; 1 dúvida de escopo entre os textos obtidos; 51 T};
-\node[caixa, below=of busca, yshift=-4mm] (aval) {Textos obtidos (n = 35): 31 propostas I, 3 E e 1 dúvida de escopo, que segue em aberto};
-\node[lateral, right=of aval] (exc2) {Exclusões propostas (n = 4): 3 com texto (2 EC8 e 1 EC6); 1 EC1 por versão posterior};
-\node[caixa, below=of aval] (inc) {Propostas de inclusão (n = 31), síntese na Seção~\ref{sec:ref-sintese}};
+\node[caixa, below=of tri, yshift=-7mm] (sel) {Selecionados na triagem (n = 148): 97 I e 51 T};
+\node[lateral, dashed, right=of sel] (t2) {Segunda triagem dos 51 T, pela introdução e pela conclusão};
+\node[caixa, dashed, below=of sel, yshift=-3mm] (lei) {Leitura completa dos 97 I e dos T mantidos na segunda triagem, com os critérios de elegibilidade};
+\node[caixa, dashed, below=of lei] (inc) {Estudos incluídos, com avaliação de qualidade e bola de neve};
 \draw[seta] (id) -- (tri);
-\draw[seta] (tri) -- (busca);
-\draw[seta] (busca) -- (aval);
-\draw[seta] (aval) -- (inc);
+\draw[seta] (tri) -- (sel);
+\draw[seta, dashed] (sel) -- (lei);
+\draw[seta, dashed] (sel) -- (t2);
+\draw[seta, dashed] (t2.south) |- (lei.east);
+\draw[seta, dashed] (lei) -- (inc);
 \draw[seta] (id) -- (dup);
 \draw[seta] (tri) -- (exc1);
-\draw[seta] (busca) -- (nr);
-\draw[seta] (aval) -- (exc2);
 \end{tikzpicture}
-\caption{Fluxo parcial da revisão sistemática (PRISMA 2020)}\label{fig:prisma}
+\caption{Fluxo da revisão sistemática: etapas concluídas e previstas (PRISMA 2020)}\label{fig:prisma}
 \fonte{Elaborado pelo autor (2026), com o modelo de Page et~al.~\cite{page2021}. Situação em 26 nov. 2026.}
-\nota{I: inclusão; E: exclusão; T: talvez, registro com dúvida na triagem; IC e EC: critérios de inclusão e de exclusão do protocolo. Os 148 registros encaminhados se dividem em 113 em aberto, 31 propostas de inclusão e 4 de exclusão. A dúvida de escopo está entre os 35 textos obtidos e também entre os 113 em aberto.}
+\nota{I: indicação de inclusão; T: talvez, registro com dúvida na triagem; IC e EC: critérios de inclusão e de exclusão do protocolo. As caixas tracejadas são etapas previstas para o Projeto Capstone II, ainda sem contagens.}
 \end{figure}
 
 \subsubsecao{Discussão dos resultados preliminares}\label{sec:res-discussao}

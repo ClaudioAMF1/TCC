@@ -378,8 +378,9 @@ def escala_landis(sl, x, y, w, marcas=(), limiar=True, h=0.5):
 
 COLA = [
     "COLA PARA AS PERGUNTAS (não é para ler em voz alta).",
-    "Números: 590 aplicativos achados, 396 candidatos e 376 oficiais (85 federais, 199 estaduais, 92 municipais) · AndroZoo: 92 de 396 (23,2%), contra 160 de 190 comerciais (84,2%) · piloto: 75%, 95% e 80% com rastreador; κ 0,52, ou 0,69 sem os 88 possíveis falsos positivos do B · políticas acessíveis: 323 de 396 (81,6%) · nenhum dos 376 declara anúncios na Google Play, contra 33,2% dos 190 comerciais · revisão: 396 resultados, 312 sem repetidos; na triagem por título e resumo, 161 excluídos, 3 revisões para a bola de neve e 148 selecionados; com o escopo restrito a declarado × feito e governo, ficam 90: 62 com indicação de inclusão, que vão direto para a leitura completa, e 28 com dúvida, que passam antes por uma segunda triagem (fevereiro).",
-    "Por que 10%? Fica bem abaixo da literatura (Andow 42,4%; Samarasinghe 27%), que conta aplicativos; eu conto pares, então é um patamar conservador. Se ficar abaixo, não dá para dizer que o governo é mais transparente que nos outros estudos, só que ficou abaixo do meu patamar. Não é limite da LGPD.",
+    "Números: 590 aplicativos achados, 396 candidatos e 376 oficiais (85 federais, 199 estaduais, 92 municipais) · AndroZoo: 92 de 396 (23,2%), contra 160 de 190 comerciais (84,2%) · piloto: 75%, 95% e 80% com rastreador; κ 0,52, ou 0,69 sem os 88 possíveis falsos positivos do B · políticas acessíveis: 323 de 396 (81,6%) · nenhum dos 376 declara anúncios na Google Play, contra 33,2% dos 190 comerciais · revisão: 396 resultados, 312 sem repetidos; na triagem por título e resumo, 161 excluídos, 3 revisões para a bola de neve e 148 selecionados; com o escopo restrito a declarado × feito e governo, ficam 100 (90 pelas buscas dessas questões e 10 que voltaram na conferência pelo título e pelo resumo): 70 com indicação de inclusão, que vão direto para a leitura completa, e 30 com dúvida, que passam antes por uma segunda triagem (fevereiro).",
+    "Por que 10%? Fixei antes de qualquer dado e não mudo depois. Fica bem abaixo da literatura (Andow 42,4%; Samarasinghe 27%) porque esses estudos contam aplicativos, e um aplicativo entra na conta se tiver um fluxo com problema; eu conto pares, e cada aplicativo costuma ter vários rastreadores (mediana de 10 domínios, de 5 empresas, em Binns et al.), então a taxa por par tende a ser menor. Ao mesmo tempo, 1 em cada 10 SDKs sem declaração num serviço público já é falha de transparência recorrente. O resultado principal é a proporção com IC95%; os 10% só a transformam em decisão. Se ficar abaixo, não dá para dizer que o governo é mais transparente que nos outros estudos, só que ficou abaixo do meu patamar. Não é limite da LGPD.",
+    "Como a hipótese vira medida? Está na Tabela 3 do texto: a unidade é o par aplicativo–SDK; a variável, declaração compatível ou ausente; a medida, a proporção de pares sem declaração, com IC95% agrupado por aplicativo; o critério, 10%. Sensibilidade, concordância dos detectores (κ de pelo menos 0,6), descrição dos aplicativos e tráfego têm linhas próprias, sem teste de hipótese.",
     "Por que decidir pela proporção, e não pelo intervalo de confiança? Porque analiso todos os aplicativos oficiais, e não uma amostra. O intervalo mostra a precisão e entra como ressalva se incluir os 10%.",
     "Onde a LGPD obriga o órgão a declarar? Transparência (Art. 6º, VI); informação sobre o uso compartilhado e a finalidade (Art. 9º, V); e, no poder público, informar a previsão legal, a finalidade e as práticas, em veículos de fácil acesso (Art. 23, I). A lei não exige o nome do SDK; exige informar o tratamento e o compartilhamento.",
     "Por que só Android? 73,76% dos celulares no Brasil (StatCounter, out. 2026); no iPhone os aplicativos são criptografados e não há ferramenta pública para baixá-los em escala (Kollnig et al., 2022); a seção “Segurança dos dados” é da Google Play. Não quer dizer que o iPhone seja mais seguro.",
@@ -389,10 +390,10 @@ COLA = [
     "Ter o SDK no aplicativo prova que dados foram enviados? Não. O envio só é observado na análise de tráfego de uma parte dos aplicativos.",
     "Quais são os riscos? Bloqueio do download na Google Play (teste em cinco aplicativos em fevereiro); aplicativo que não roda no emulador (motivo registrado e proporção reportada); κ instável com prevalência alta (reporto também as concordâncias positiva e negativa); política genérica (as cinco situações da classificação); achado grave (comunicação prévia ao órgão e, se couber, ao CTIR Gov e à ANPD, com o orientador).",
     "Por que a revisão caiu de 1.531 para 396? Exigi um termo do tema no título, comecei em 2018, quando o GDPR passou a valer e a LGPD foi sancionada, e tirei a questão sobre detecção de bibliotecas, que ficou como fundo no referencial. Os estudos de controle dentro desse escopo continuaram sendo achados.",
-    "Você já leu os artigos da revisão? Ainda não. Fiz as buscas e a triagem por título e resumo, que selecionou 148 registros; com o escopo restrito às duas questões centrais, ficaram 90. No Capstone II, em fevereiro, os 28 com dúvida passam por uma segunda triagem, pela introdução e pela conclusão, e a leitura completa começa pelos 62 com indicação de inclusão, antes de qualquer resultado.",
-    "Por que a revisão ficou só com duas questões? Para concentrar a leitura no que a hipótese testa: o confronto entre o declarado e o detectado e os aplicativos de governo. A prevalência de rastreadores é contexto, e a parte jurídica se apoia na LGPD e nos guias da ANPD; os estudos de prevalência e os brasileiros conhecidos continuam citados no texto.",
+    "Você já leu os artigos da revisão? Ainda não. Fiz as buscas e a triagem por título e resumo, que selecionou 148 registros; com o escopo restrito às duas questões centrais, ficaram 100. No Capstone II, em fevereiro, os 30 com dúvida passam por uma segunda triagem, pela introdução e pela conclusão, e a leitura completa começa pelos 70 com indicação de inclusão, antes de qualquer resultado.",
+    "Por que a revisão ficou só com duas questões? Para concentrar a leitura no que a hipótese testa: o confronto entre o declarado e o detectado e os aplicativos de governo. A prevalência de rastreadores é contexto, e a parte jurídica se apoia na LGPD e nos guias da ANPD. Não cortei só pela busca de origem: conferi pelo título e pelo resumo os 58 que vieram só das buscas retiradas, e 10 voltaram, como os estudos do Monitora Covid-19, do Conecte SUS e do NZ COVID Tracer. Os estudos só de prevalência continuam citados no texto.",
     "Quantos estudos você espera incluir? Ainda não dá para dizer: o número sai da segunda triagem e da leitura completa, com os critérios do protocolo. Por isso o fluxograma só tem contagens até a triagem.",
-    "Por que 63 referências? São 35 artigos sobre o tema e 28 de leis, guias da ANPD, documentação da Google Play, ferramentas e métodos (estatística e protocolo da revisão).",
+    "Por que 64 referências? São 36 artigos sobre o tema e 28 de leis, guias da ANPD, documentação da Google Play, ferramentas e métodos (estatística e protocolo da revisão).",
     "De onde vêm as figuras? Dos artigos citados, de acesso aberto, com a fonte embaixo de cada uma: Kollnig et al. (2021 e 2022), Andow et al. (2020) e Zhan et al. (2022). O gráfico das empresas de rastreamento é refeito a partir da Tabela 1 de Binns et al. (2018).",
     "Por que o texto mudou de formato? A disciplina pede o modelo LaTeX do Capstone do IDP: cinco seções e citações numeradas no padrão IEEE. O conteúdo é o mesmo; os resultados da preparação passaram para a seção de resultados.",
     "Se não souber: “Isso ainda não medi; está previsto para o Capstone II.”",
@@ -780,7 +781,7 @@ for k, m in enumerate(meses):
     texto(s, XM + k * WM, YC, WM, HC, [P(m, 13, True, WHITE, "c")], anchor="m")
 crono = [
     ("Revisão sistemática", 0, 1,
-     "Segunda triagem dos 28 com dúvida; ler na íntegra os 62 com indicação de inclusão e os mantidos; avaliar a qualidade; bola de neve; reclassificar às cegas 32 registros",
+     "Segunda triagem dos 30 com dúvida; ler na íntegra os 70 com indicação de inclusão e os mantidos; avaliar a qualidade; bola de neve; reclassificar às cegas 32 registros",
      "Estudos incluídos e κ de Cohen da triagem"),
     ("1. Seleção dos aplicativos", 0, 1,
      "Revisar os 376 aplicativos pelo nome jurídico; testar o download em cinco aplicativos e a captura no emulador; definir com o orientador o detector principal e as regras",
@@ -887,8 +888,8 @@ notas(s, "No piloto, testei três detectores em 20 pacotes. O A procura no códi
 s = nova(13, "4.1.5 Andamento da revisão sistemática")
 barra_titulo(s, "ANDAMENTO DA REVISÃO SISTEMÁTICA", num="4.1.5", sub="Fluxo até a triagem, no formato do PRISMA 2020")
 fluxo = [(396, "registros nas 15 buscas"), (312, "sem duplicatas, triados por título e resumo"),
-         (148, "selecionados na triagem"), (90, "no escopo: declarado × feito e governo"),
-         (62, "com indicação de inclusão: a leitura começa por eles")]
+         (148, "selecionados na triagem"), (100, "no escopo: declarado × feito e governo"),
+         (70, "com indicação de inclusão: a leitura começa por eles")]
 for k, (v, txt) in enumerate(fluxo):
     y0 = 2.35 + k * 0.6
     wb = max(0.9, 4.2 * v / 396)
@@ -897,15 +898,15 @@ for k, (v, txt) in enumerate(fluxo):
     texto(s, 0.9 + wb + 0.15, y0, 6.2 - wb - 0.15, 0.5, [P(txt, 14, False, DARK, spacing=0.95)], anchor="m")
 forma(s, 0.9, 5.4, 5.75, 0.85, PALE)
 texto(s, 1.08, 5.4, 5.45, 0.85, [R([("Próximas etapas (Capstone II): ", 13, True, NAVY),
-                                   ("1) segunda triagem dos 28 com dúvida, pela introdução e pela conclusão; "
+                                   ("1) segunda triagem dos 30 com dúvida, pela introdução e pela conclusão; "
                                     "2) leitura completa e avaliação de qualidade, que definem os estudos incluídos.", 13, False, DARK)],
                                   spacing=0.95)], anchor="m")
 texto(s, 7.55, 2.3, 4.9, 0.32, [P("OS 148 SELECIONADOS, PELO ESCOPO DA VERSÃO 2.3", 13, True, MID)])
-barras(s, 7.3, 2.62, 5.2, 2.75, ["No escopo (I)", "No escopo (T)", "Fora do escopo (I)", "Fora do escopo (T)"], [62, 28, 35, 23],
-       [NAVY, MID, SILVER, SILVER], ["62", "28", "35", "23"], maximo=80, tam_cat=13, tam_rot=14, gap=45)
-texto(s, 7.55, 5.42, 4.9, 0.95, [P("No escopo: declarado × feito e aplicativos de governo. Fora: recuperados só pelas buscas de "
-                                   "prevalência e de Brasil e LGPD. I: indicação de inclusão; T: com dúvida.", 12, False, GREY, spacing=1.0)])
-notas(s, "Na revisão, fiz as buscas e a triagem. As buscas trouxeram 396 resultados, 312 sem repetidos, e pelo título e pelo resumo selecionei 148. Para concentrar a leitura no que a hipótese testa, restringi o escopo ao confronto entre o declarado e o detectado e aos aplicativos de governo: ficaram 90, sendo 62 com indicação de inclusão e 28 com dúvida. No Capstone II, os 28 com dúvida passam por uma segunda triagem, e a leitura completa começa pelos 62.")
+barras(s, 7.3, 2.62, 5.2, 2.75, ["No escopo (I)", "No escopo (T)", "Fora do escopo (I)", "Fora do escopo (T)"], [70, 30, 27, 21],
+       [NAVY, MID, SILVER, SILVER], ["70", "30", "27", "21"], maximo=80, tam_cat=13, tam_rot=14, gap=45)
+texto(s, 7.55, 5.42, 4.9, 0.95, [P("No escopo: declarado × feito e aplicativos de governo, 90 pela busca e 10 pela conferência "
+                                   "do título e do resumo. I: indicação de inclusão; T: com dúvida.", 12, False, GREY, spacing=1.0)])
+notas(s, "Na revisão, fiz as buscas e a triagem. As buscas trouxeram 396 resultados, 312 sem repetidos, e pelo título e pelo resumo selecionei 148. Para concentrar a leitura no que a hipótese testa, restringi o escopo ao declarado contra o detectado e aos aplicativos de governo; dos que vieram das outras buscas, dez voltaram pelo título e pelo resumo, como os do Monitora Covid-19 e do Conecte SUS. Ficaram 100, sendo 70 com indicação de inclusão e 30 com dúvida. No Capstone II, os 30 com dúvida passam por uma segunda triagem, e a leitura completa começa pelos 70.")
 
 # ---------------------------------------------------------------- 4.2 e 4.3 resultados esperados e limitações (fundo 13)
 s = nova(13, "4.2 e 4.3 Resultados esperados e limitações")

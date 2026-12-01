@@ -18,6 +18,7 @@ versão de 1º/7/2026; a classe é a mesma do [modelo no Overleaf](https://pt.ov
 |---|---|
 | `main.tex` | dados do trabalho (autor, título, tipo de trabalho, orientador, banca, palavras-chave) e ordem das seções |
 | `partes/resumo.tex`, `partes/abstract.tex` | resumo e abstract (nomes fixos exigidos pelo modelo) |
+| `partes/siglas.tex` | lista de abreviaturas e siglas, entre a lista de tabelas e o sumário |
 | `partes/introducao.tex` | 1 Introdução: problema, justificativa, objetivos, hipótese e estrutura do trabalho |
 | `partes/revisao-bibliografica.tex` | 2 Revisão bibliográfica: fundamentação teórica e trabalhos correlatos |
 | `partes/metodologia.tex` | 3 Metodologia: etapas, revisão sistemática, ética, recursos e cronograma |
@@ -41,6 +42,9 @@ versão de 1º/7/2026; a classe é a mesma do [modelo no Overleaf](https://pt.ov
   `\tipotrabalho{...}` (padrão: "Trabalho de Conclusão de Curso apresentado").
 - O abstract e as keywords continuam em inglês, como pede o modelo, e vêm antes do resumo e das
   palavras-chave em português.
+- Na folha de aprovação, a linha "Aprovado em" e o terceiro membro da banca só aparecem se
+  `\dataaprovacao` e `\membrobancaii` forem preenchidos no `main.tex`. No projeto do Capstone I
+  os dois ficam comentados; na versão final, basta preenchê-los.
 
 ## Outros ajustes, em `pacotes/pacotes.tex`
 

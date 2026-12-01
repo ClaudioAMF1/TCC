@@ -248,10 +248,12 @@ headheight=1.8cm]{geometry}
 
     \begin{flushleft}
 
+        % a linha "Aprovado em" só aparece se \dataaprovacao for preenchida no main.tex
         \vspace*{2cm}
-        {Aprovado em \dataaprovacaoVal}
+        \ifdefempty{\dataaprovacaoVal}{}{%
+        {Aprovado em \dataaprovacaoVal}\par
+        \vspace*{1cm}}
 
-        \vspace*{1cm}
         {\bfseries\color{fundo_idp}Banca examinadora}
 
 
@@ -266,10 +268,12 @@ headheight=1.8cm]{geometry}
         \vspace{1em}
         {\nomemembrobancai\ (\funcaomembrobancai) - \instbancai}
 
-        \vspace*{2cm}
+        % o segundo membro só aparece se \membrobancaii for preenchido no main.tex
+        \ifdefempty{\nomemembrobancaii}{}{%
+        \vspace*{2cm}\par
         % \rule{\linewidth}{0.4pt}
         \vspace{1em}
-        {\nomemembrobancaii\ (\funcaomembrobancaii) - \instbancaii}
+        {\nomemembrobancaii\ (\funcaomembrobancaii) - \instbancaii}}
         }
     \end{flushleft}
 }

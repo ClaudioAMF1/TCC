@@ -571,7 +571,7 @@ for k, (art, txt) in enumerate([("Art. 6º, VI", "transparência ao titular"),
     texto(s, x0, y0, 1.15, 0.78, [P(art, 14, True, WHITE, "c")], anchor="m")
     texto(s, x0 + 1.28, y0, CWf - 1.28, 0.78, [P(txt, 14, False, DARK, spacing=0.95)], anchor="m")
 texto(s, x0, 6.3 - 0.0, CWf, 0.3, [P(f"LGPD {ref('brasil2018')}; guias da ANPD {ref('anpd2023', 'anpd2022')}", 12, False, GREY)])
-notas(s, "Na fundamentação, três conceitos. O rastreamento por terceiros: SDKs que coletam dados de uso e permitem acompanhar o usuário; Binns e colegas acharam empresas do grupo do Google em 88% dos aplicativos, e todas as maiores são dos Estados Unidos. A detecção: a análise estática olha o código, e a dinâmica observa o tráfego. E a LGPD, que exige transparência, informação sobre o compartilhamento e, no poder público, a publicação da finalidade e das práticas.")
+notas(s, "Na fundamentação, três conceitos. O rastreamento por terceiros: SDKs que coletam dados de uso e permitem acompanhar o usuário; Binns e colegas acharam empresas do grupo do Google em 88% dos aplicativos, e todas as maiores são dos Estados Unidos. A detecção: a análise estática olha o código, e a dinâmica observa o tráfego. E a LGPD, que exige transparência, informação sobre o compartilhamento e, no poder público, a publicação da finalidade e das práticas. Na prática, essa transparência chega ao cidadão pela política de privacidade e pela seção Segurança dos dados, que o próprio desenvolvedor preenche e o Google não verifica; é isso que eu comparo com o que está no pacote.")
 
 # ---------------------------------------------------------------- 2.2 trabalhos correlatos (fundo 13)
 CAB_EST = ["Estudo", "O que buscavam", "O que foi feito", "Como foi feito", "Resultados"]

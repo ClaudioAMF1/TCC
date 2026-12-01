@@ -42,7 +42,7 @@ LEMBRETE (não precisa falar). Como analiso todos os aplicativos oficiais, e nã
 
 ## Slide 10: 2.1 Fundamentação teórica
 
-Na fundamentação, três conceitos. O rastreamento por terceiros: SDKs que coletam dados de uso e permitem acompanhar o usuário; Binns e colegas acharam empresas do grupo do Google em 88% dos aplicativos, e todas as maiores são dos Estados Unidos. A detecção: a análise estática olha o código, e a dinâmica observa o tráfego. E a LGPD, que exige transparência, informação sobre o compartilhamento e, no poder público, a publicação da finalidade e das práticas.
+Na fundamentação, três conceitos. O rastreamento por terceiros: SDKs que coletam dados de uso e permitem acompanhar o usuário; Binns e colegas acharam empresas do grupo do Google em 88% dos aplicativos, e todas as maiores são dos Estados Unidos. A detecção: a análise estática olha o código, e a dinâmica observa o tráfego. E a LGPD, que exige transparência, informação sobre o compartilhamento e, no poder público, a publicação da finalidade e das práticas. Na prática, essa transparência chega ao cidadão pela política de privacidade e pela seção Segurança dos dados, que o próprio desenvolvedor preenche e o Google não verifica; é isso que eu comparo com o que está no pacote.
 
 ## Slide 11: 2.2 Trabalhos correlatos (1/2)
 

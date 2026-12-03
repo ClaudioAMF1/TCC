@@ -725,26 +725,28 @@ texto(s, 10.2, 4.6, 2.3, 1.65, [P("já verificado:", 13, True, NAVY), P("323 dos
                                 P("(4) e (5) ficam à parte, nas análises de sensibilidade", 12, False, GREY, spacing=1.0)])
 notas(s, "Esta é a parte central do teste. Para cada par, leio a política de privacidade e a seção “Segurança dos dados” e escolho uma de cinco situações: o SDK é citado pelo nome; o tipo de dado e a finalidade estão declarados, mesmo sem o nome; não há declaração compatível; a informação é genérica demais; ou a política não está disponível. A proporção é a terceira situação dividida pelas três primeiras; se der 10% ou mais, a hipótese se confirma. As duas últimas ficam à parte, para não inflar nem esconder o problema. Não citar o nome do SDK, sozinho, não conta como omissão.")
 
-# ---------------------------------------------------------------- 3.8 protocolo da revisão sistemática (fundo 10)
-s = nova(10, "3.8 Protocolo da revisão sistemática")
-blocos = [("base", "ONDE", "15 buscas em 4 bases: Scopus (principal), IEEE Xplore, SBC OpenLib e BDTD; 2018 a 2026; inglês e português"),
-          ("filtro", "COMO", "Strings com aplicativo, fenômeno e contexto; termo do tema obrigatório no título; 2 questões: declarado × feito e governo"),
-          ("ok", "VALIDAÇÃO", f"4 estudos de controle no escopo: as buscas acharam os 3 que o Scopus indexa; reclassificação às cegas de 32 registros (κ de Cohen {ref('cohen1960')})")]
-for k, (ic, cab, txt) in enumerate(blocos):
-    x0 = 1.0 + k * 3.55
-    icone(s, ic, "branco", x0, 0.45, 0.5, NAVY)
-    texto(s, x0 + 0.62, 0.45, 2.7, 0.5, [P(cab, 14, True, MID)], anchor="m")
-    texto(s, x0, 1.05, 3.3, 1.5, [P(txt, 14, False, DARK, spacing=1.0)])
-texto(s, 1.0, 2.72, 10.2, 0.75, [R([("3.8  ", 30, True, PALE), ("REVISÃO SISTEMÁTICA", 34, True, WHITE)])], anchor="m")
-texto(s, 1.0, 3.5, 10.2, 0.45, [P(f"Kitchenham e Charters {ref('kitchenham2007')} · PRISMA 2020 {ref('page2021')}", 17, False, WHITE)])
+# ---------------------------------------------------------------- 3.8 protocolo da revisão sistemática (fundo 13)
+s = nova(13, "3.8 Protocolo da revisão sistemática")
+barra_titulo(s, "REVISÃO SISTEMÁTICA", num="3.8", sub="Busca planejada e documentada, com o protocolo escrito antes das buscas")
 fases = [("Planejamento", "questões, bases, strings e critérios no protocolo"),
          ("Condução", "busca, seleção, qualidade e extração dos dados"),
          ("Relatório", "síntese e fluxograma no formato PRISMA 2020")]
 for k, (cab, txt) in enumerate(fases):
-    x0 = 1.55 + k * 3.75
-    forma(s, x0, 5.15, 3.4, 1.05, NAVY if k == 1 else PALE, MSO_SHAPE.CHEVRON if k else MSO_SHAPE.PENTAGON)
+    x0 = 1.0 + k * 3.85
+    forma(s, x0, 2.45, 3.55, 0.95, NAVY if k == 1 else PALE, MSO_SHAPE.CHEVRON if k else MSO_SHAPE.PENTAGON)
     ct = WHITE if k == 1 else NAVY
-    texto(s, x0 + 0.62, 5.15, 2.2, 1.05, [P(cab, 16, True, ct, "c"), P(txt, 12, False, ct, "c", spacing=0.95)], anchor="m")
+    texto(s, x0 + 0.55, 2.45, 2.45, 0.95, [P(cab, 16, True, ct, "c"), P(txt, 12, False, ct, "c", spacing=0.95)], anchor="m")
+blocos = [("base", "ONDE", "15 buscas em 4 bases: Scopus (principal), IEEE Xplore, SBC OpenLib e BDTD; de 2018 a 2026; em inglês e português"),
+          ("filtro", "COMO", "Strings com aplicativo, fenômeno e contexto; termo do tema obrigatório no título; 2 questões: declarado × feito e governo"),
+          ("ok", "VALIDAÇÃO", "Dos 4 estudos de controle no escopo, as buscas acharam os 3 que o Scopus indexa. No Capstone II, 32 registros sorteados serão triados de novo, sem ver a primeira decisão")]
+for k, (ic, cab, txt) in enumerate(blocos):
+    x0 = 1.0 + k * 3.85
+    forma(s, x0, 3.65, 3.55, 2.2, LIGHT)
+    icone(s, ic, "branco", x0 + 0.2, 3.82, 0.45, NAVY)
+    texto(s, x0 + 0.8, 3.82, 2.6, 0.45, [P(cab, 14, True, MID)], anchor="m")
+    texto(s, x0 + 0.2, 4.42, 3.15, 1.35, [P(txt, 14, False, DARK, spacing=1.0)])
+texto(s, 1.0, 6.0, 11.25, 0.3, [P(f"Etapas do guia de Kitchenham e Charters {ref('kitchenham2007')}; fluxo relatado no formato "
+                                  f"PRISMA 2020 {ref('page2021')}.", 12, False, GREY)])
 notas(s, "Para a literatura, fiz uma revisão sistemática, uma busca planejada e documentada. Segui o guia de Kitchenham: antes de buscar, escrevi um protocolo com as perguntas, as bases, as palavras de busca e os critérios; e o resultado segue o PRISMA 2020. Foram 15 buscas em quatro bases, de 2018 a 2026, exigindo um termo do tema no título. Para testar as buscas, separei estudos que tinham de aparecer: dos quatro que continuam no escopo, elas acharam os três que estão no Scopus.",
       "Guia de Kitchenham: divide a revisão em planejamento (questões e protocolo), condução (busca, seleção, avaliação de qualidade e extração dos dados) e relatório (síntese dos resultados).",
       "PRISMA 2020: padroniza o relato da revisão num fluxograma, da identificação dos registros e remoção de duplicatas até a triagem, a leitura completa e os estudos incluídos.")
@@ -811,12 +813,11 @@ funil = [(590, "590", "aplicativos distintos", "21 termos na Google Play e catá
          (396, "396", "candidatos", "publicador classificado como órgão público (71 publicadores)", MID, WHITE),
          (376, "376", "oficiais", "nome jurídico conferido em “Sobre o desenvolvedor”", NAVY, WHITE)]
 for k, (v, num, rot, txt, cor, ct) in enumerate(funil):
-    wb = 5.9 * v / 590
+    wb = 4.2 * v / 590  # barras proporcionais; a descrição fica fora delas, numa coluna à direita
     y0 = 2.0 + k * 1.05
     forma(s, 1.0, y0, wb, 0.88, cor)
-    texto(s, 1.15, y0, 2.6, 0.88, [R([(num + " ", 28, True, ct), (rot, 15, True, ct)])], anchor="m")
-    texto(s, 1.0 + wb + 0.2 if k else 1.0 + 2.95, y0, 6.9 - (wb + 0.2 if k else 2.95), 0.88,
-          [P(txt, 13, False, DARK if k else NAVY, spacing=0.95)], anchor="m")
+    texto(s, 1.15, y0, wb - 0.2, 0.88, [R([(num + " ", 28, True, ct), (rot, 15, True, ct)])], anchor="m")
+    texto(s, 5.45, y0, 2.45, 0.88, [P(txt, 13, False, DARK, spacing=0.95)], anchor="m")
 texto(s, 1.0, 5.25, 6.6, 1.05, [P("Saíram 20: 13 empresas privadas e 7 contas de pessoa física.", 15, False, DARK, after=4),
                                 P("Lista preliminar: será revista antes da coleta (objetivo a).", 15, True, NAVY)])
 rosca(s, 8.2, 1.85, 3.3, [85, 199, 92], [NAVY, MID, SILVER], buraco=60)

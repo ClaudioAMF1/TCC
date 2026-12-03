@@ -2,14 +2,15 @@
 
 Uso: python monta_slides_defesa_final.py TEMPLATE.pptx main.bbl SAIDA.pptx
 
-Os slides seguem a ordem do texto do TCC, no modelo do Capstone do IDP: uma divisória por
-seção (1 Introdução, 2 Revisão bibliográfica, 3 Metodologia, 4 Resultados e discussão,
-5 Conclusão) e, em cada slide, o número da subseção correspondente do texto. Os fundos são os
+Os slides seguem a ordem do texto do TCC, no modelo do Capstone do IDP (1 Introdução,
+2 Revisão bibliográfica, 3 Metodologia, 4 Resultados e discussão, 5 Conclusão), apresentada na
+agenda, e cada slide traz o número da subseção correspondente do texto; não há divisórias de
+seção, para o deck ficar mais enxuto. Os fundos são os
 do template de slides do IDP. Os gráficos são nativos do PowerPoint (editáveis); as figuras
 vêm dos artigos de acesso aberto citados, com a fonte embaixo (pasta recursos/figuras); os
 ícones são do conjunto Lucide, de licença ISC (pasta recursos/icones, gerados por
-recursos/gera_icones.js). As referências aparecem todas, numeradas no padrão IEEE, como no
-texto; as citações dos slides usam os mesmos números, lidos do .bbl.
+recursos/gera_icones.js). O slide de referências traz só as citadas nos slides, com a mesma
+numeração IEEE do texto, lida do .bbl; a lista completa fica no texto.
 
 O script grava também, ao lado do .pptx, as notas do apresentador (notas-apresentador.txt) e
 o roteiro (roteiro-defesa-final.md), e informa o tempo estimado de fala.
@@ -39,8 +40,12 @@ bbl = open(BBL, encoding="utf-8").read()
 NUM = {k: i for i, k in enumerate(re.findall(r"\\bibitem\{([^}]+)\}", bbl), 1)}
 
 
+CITADAS = set()  # referências citadas nos slides, para o slide de referências
+
+
 def ref(*chaves):
     """Número IEEE de cada referência, na ordem em que aparece no texto do TCC."""
+    CITADAS.update(chaves)
     return ", ".join(f"[{NUM[k]}]" for k in chaves)
 
 
@@ -61,7 +66,7 @@ N_TPL = len(tpl_slides)
 BLANK = next(l for l in prs.slide_layouts if l.name == "BLANK")
 FUNDO = []    # fundo de cada slide novo, para a cor do número
 TITULOS = []  # título de cada slide, para o roteiro
-TIPO = []     # "fala", "divisoria", "referencias" ou "encerramento"
+TIPO = []     # "fala", "referencias" ou "encerramento"
 
 
 def nova(fundo, titulo, tipo="fala"):
@@ -334,21 +339,6 @@ def seta(sl, x, y, w=0.3, h=0.3, cor=MID):
     forma(sl, x, y, w, h, cor, MSO_SHAPE.RIGHT_ARROW)
 
 
-def divisoria(num, titulo, itens):
-    """Divisória de seção, como as do texto: número grande, título e o que vem na seção."""
-    s = nova(2, f"{num} {titulo}", "divisoria")
-    texto(s, 0.7, 0.9, 3.5, 4.9, [P(num, 250, True, MID, "c")], anchor="m")
-    texto(s, 4.45, 1.55, 8.3, 1.0, [P(titulo, 44, True, WHITE)], anchor="b")
-    xt = 5.45 if any(n for n, _ in itens) else 4.45  # sem números, o texto alinha com o título
-    for k, (n, t) in enumerate(itens):
-        y0 = 2.85 + k * 0.5
-        if n:
-            texto(s, 4.45, y0, 1.0, 0.45, [P(n, 20, True, MID)], anchor="m")
-        texto(s, xt, y0, 12.75 - xt, 0.45, [P(t, 20, False, PALE)], anchor="m")
-    notas(s, f"LEMBRETE (não precisa falar). Divisória da Seção {num}: {titulo.lower()}. Passe direto para o próximo slide.")
-    return s
-
-
 def escala_landis(sl, x, y, w, marcas=(), limiar=True, h=0.5):
     """Escala de Landis e Koch em faixas, com o limiar do estudo (0,6) e marcas opcionais."""
     faixas = [("< 0", "pobre"), ("0–0,20", "leve"), ("0,21–0,40", "razoável"), ("0,41–0,60", "moderada"),
@@ -433,8 +423,6 @@ for num, cab, lista in caps:
 notas(s, "A apresentação segue as cinco seções do texto, na ordem do modelo do Capstone. Começo pela introdução, com o problema, a justificativa, os objetivos e a hipótese. Depois vem a revisão bibliográfica, com a fundamentação, os estudos de base e a lacuna. Em seguida, a metodologia, os resultados preliminares e as limitações. No fim, a conclusão.")
 
 # ================================================================ 1 INTRODUÇÃO
-divisoria("1", "INTRODUÇÃO", [("", "Motivação"), ("1.1", "Problema de pesquisa"), ("1.2", "Justificativa"),
-                              ("1.3", "Objetivos"), ("1.4", "Hipótese")])
 
 # ---------------------------------------------------------------- motivação (fundo 6)
 s = nova(6, "Motivação")
@@ -540,8 +528,6 @@ notas(s, "A pesquisa tem uma hipótese só, construída a partir da literatura. 
       "LEMBRETE (não precisa falar). Como analiso todos os aplicativos oficiais, e não uma amostra, a decisão usa a proporção encontrada. O intervalo de confiança de 95% só mostra a precisão; ele é calculado agrupando por aplicativo, porque os pares do mesmo aplicativo usam a mesma política. Se der menos de 10%, só dá para dizer que ficou abaixo do meu patamar, não que o governo é mais transparente que nos outros estudos. O 10% é um critério do estudo, não um limite da LGPD.")
 
 # ================================================================ 2 REVISÃO BIBLIOGRÁFICA
-divisoria("2", "REVISÃO BIBLIOGRÁFICA", [("2.1", "Fundamentação teórica"), ("2.2", "Trabalhos correlatos e o que eles mostram"),
-                                         ("2.2.4", "Lacuna e contribuição")])
 
 # ---------------------------------------------------------------- 2.1 fundamentação (fundo 13)
 s = nova(13, "2.1 Fundamentação teórica")
@@ -650,9 +636,6 @@ texto(s, 1.5, 6.15, 10.95, 0.3, [P(f"Bases: Samarasinghe et al. {ref('samarasing
 notas(s, "Juntando esses estudos, aparecem três lacunas, e cada uma vira uma contribuição. Primeiro, o caso brasileiro: há estudos de um aplicativo por vez, mas ninguém mediu o conjunto; o trabalho analisa os 376 aplicativos classificados como oficiais, das três esferas. Segundo, o confronto entre o declarado e o encontrado já foi feito em outros contextos, mas não aqui; o trabalho classifica cada par e testa a hipótese. Terceiro, o instrumento: o trabalho mede quanto o resultado depende do detector. E uma divergência não prova infração à LGPD; é um indício a ser examinado.")
 
 # ================================================================ 3 METODOLOGIA
-divisoria("3", "METODOLOGIA", [("", "Etapas do método"), ("3.1", "Escolha da plataforma Android"), ("3.4", "Detecção dos SDKs e κ de Fleiss"),
-                               ("3.5", "Classificação das declarações"), ("3.8", "Protocolo da revisão sistemática"),
-                               ("3.11", "Cronograma do Capstone II")])
 
 # ---------------------------------------------------------------- etapas do método (fundo 13)
 s = nova(13, "3 Etapas do método")
@@ -820,9 +803,6 @@ texto(s, 1.45, YC + HC + len(crono) * HL + 0.1, XF - 1.45, 0.3,   # à direita d
 notas(s, "A execução fica para o Capstone II. Em fevereiro, termino a revisão e reviso a lista de aplicativos, testando o download e o emulador. Em março, baixo os pacotes e rodo os detectores. Entre março e abril, classifico as declarações. Em abril, registro o tráfego da subamostra no emulador. Em maio, faço a análise e decido sobre a hipótese, avisando os órgãos se houver achado grave. Em junho, escrevo, publico os dados e defendo.")
 
 # ================================================================ 4 RESULTADOS E DISCUSSÃO
-divisoria("4", "RESULTADOS E DISCUSSÃO", [("4.1.1", "Aplicativos selecionados"), ("4.1.2", "Fonte dos pacotes"),
-                                          ("4.1.3", "Piloto dos detectores"), ("4.1.5", "Andamento da revisão sistemática"),
-                                          ("4.2–4.3", "Resultados esperados e limitações")])
 
 # ---------------------------------------------------------------- 4.1.1 aplicativos selecionados (fundo 4)
 s = nova(4, "4.1.1 Aplicativos selecionados")
@@ -940,7 +920,6 @@ for k, (a, b) in enumerate(lim):
 notas(s, "Ao final do Capstone II, espero ter a proporção de pares sem declaração, com a decisão sobre a hipótese, os destinos dos dados na subamostra e um conjunto de dados reprodutível. Sobre as limitações: achar o SDK no código não prova envio de dados, e por isso registro o tráfego de uma subamostra no emulador. As políticas falam de tipos de dados, e não do nome do SDK, então não citar o nome não conta como omissão. E uma divergência não prova infração à LGPD; é um indício.")
 
 # ================================================================ 5 CONCLUSÃO
-divisoria("5", "CONCLUSÃO", [("", "Síntese do projeto"), ("", "Próximos passos no Capstone II")])
 
 # ---------------------------------------------------------------- conclusão (fundo 3)
 s = nova(3, "5 Conclusão")
@@ -975,11 +954,15 @@ def limpa(t):
 corpo = bbl[bbl.index("\\bibitem"):bbl.index("\\end{thebibliography}")]
 refs = []
 for m in re.finditer(r"\\bibitem\{(.*?)\}\s*(.*?)(?=\\bibitem\{|\Z)", corpo, re.S):
+    if m.group(1) not in CITADAS:
+        continue
     t = m.group(2)
     t = re.sub(r"\\hskip[^\\]*\\relax", " ", t)                 # espaços elásticos do IEEEtran
     t = re.sub(r"\\BIBforeignlanguage\{[^}]*\}", "", t)
     t = t.replace("------", "———")                               # mesmo autor da referência anterior
     partes = re.split(r"\\emph\{((?:[^{}]|\{[^{}]*\})*)\}", t)  # ímpares: itálico
+    # "———" (mesmo autor da anterior) só vale se a anterior do texto também estiver no slide
+    assert "———" not in t or {k for k, v in NUM.items() if v == NUM[m.group(1)] - 1} <= CITADAS, m.group(1)
     runs = [(f"[{NUM[m.group(1)]}] ", False)]
     for k, pt in enumerate(partes):
         txt = limpa(pt)
@@ -989,9 +972,9 @@ for m in re.finditer(r"\\bibitem\{(.*?)\}\s*(.*?)(?=\\bibitem\{|\Z)", corpo, re.
             txt = " " + txt
         runs.append((txt, k % 2 == 1))
     refs.append(runs)
-assert len(refs) == bbl.count("\\bibitem") and len(refs) >= 50, (len(refs), bbl.count("\\bibitem"))
-TAM_REF = 9.5
-LINHAS_COLUNA = 35  # linhas de corpo 9,5 que cabem numa coluna de 5,45 pol., acima do logo
+assert len(refs) == len(CITADAS) and set(CITADAS) <= set(NUM), (len(refs), sorted(set(CITADAS) - set(NUM)))
+TAM_REF = 8.5
+LINHAS_COLUNA = 39  # linhas de corpo 8,5 que cabem numa coluna de 5,45 pol., acima do logo
 
 
 def linhas(r):
@@ -1000,7 +983,7 @@ def linhas(r):
     urls = re.findall(r"https?://\S+", txt)
     for u in urls:
         txt = txt.replace(u, "")
-    return -(-len(txt) // 96) + sum(-(-len(u) // 86) for u in urls) + 0.4
+    return -(-len(txt) // 107) + sum(-(-len(u) // 96) for u in urls) + 0.4
 
 
 paginas, atual, col, usados = [], [[], []], 0, 0
@@ -1017,12 +1000,15 @@ for r in refs:
 if atual[0]:
     paginas.append(atual)
 for k, (c1, c2) in enumerate(paginas, 1):
-    s = nova(4, f"Referências ({k}/{len(paginas)})", "referencias")
-    texto(s, 0.9, 0.35, 11.6, 0.7, [P(f"REFERÊNCIAS ({k}/{len(paginas)})", 32, True, GREY)])
+    sufixo = f" ({k}/{len(paginas)})" if len(paginas) > 1 else ""
+    s = nova(4, "Referências" + sufixo, "referencias")
+    texto(s, 0.9, 0.35, 4.6, 0.7, [P("REFERÊNCIAS" + sufixo, 32, True, GREY)])
+    texto(s, 5.6, 0.35, 6.9, 0.7, [P("Citadas nos slides, com a numeração do texto; lista completa no TCC",
+                                     13, False, GREY, "r")], anchor="m")
     for x0, coluna in [(1.15, c1), (6.85, c2)]:
         if coluna:
             texto(s, x0, 1.15, 5.45, 5.3, [{"runs": [(t, TAM_REF, False, DARK, False, it) for t, it in r], "align": "l", "spacing": 1.0, "after": 4} for r in coluna])
-    notas(s, "Não é para ler. São todas as referências do texto do TCC, numeradas na ordem em que aparecem no texto, no padrão IEEE do modelo do Capstone. Pode passar direto para o slide de encerramento.", *COLA)
+    notas(s, "Não é para ler. São as referências citadas nos slides, com a mesma numeração do texto do TCC (padrão IEEE do modelo do Capstone); a lista completa está no texto. Pode passar direto para o slide de encerramento.", *COLA)
 
 # ---------------------------------------------------------------- encerramento institucional (fundo 14)
 s = nova(14, "Encerramento", "encerramento")
@@ -1071,16 +1057,15 @@ blocos = [f"SLIDE {i} — {TITULOS[i - 1]}\n{textos[i - 1]}" for i in range(1, n
 partes_r = ["# Roteiro da defesa final (Capstone I)\n\n"
             "Mesmo texto das notas do apresentador do arquivo `apresentacao-defesa-final.pptx`, slide a slide, na ordem "
             "das seções do texto do TCC. Tempo estimado: cerca de 13 minutos (limite da defesa: 15 minutos de apresentação "
-            "e 15 de perguntas). As divisórias das seções e os slides de referências não têm fala. As linhas marcadas com "
+            "e 15 de perguntas). Os slides de referências e de encerramento não têm fala. As linhas marcadas com "
             "LEMBRETE e a cola das perguntas não são para ler em voz alta.\n"]
 primeira_ref = True
 for i in range(1, n + 1):
     tipo, linhas_n = TIPO[i - 1], textos[i - 1].split("\n")
-    if tipo == "divisoria":
-        partes_r.append(f"## Slide {i}: {TITULOS[i - 1]}\n\n(Divisória da seção: não precisa falar.)\n")
-    elif tipo == "referencias":
+    if tipo == "referencias":
         if primeira_ref:
-            partes_r.append(f"## Slides {i} a {n - 1}: Referências\n\n{linhas_n[0]}\n")
+            faixa = f"Slide {i}" if len(paginas) == 1 else f"Slides {i} a {i + len(paginas) - 1}"
+            partes_r.append(f"## {faixa}: Referências\n\n{linhas_n[0]}\n")
             primeira_ref = False
     elif tipo == "encerramento":
         partes_r.append(f"## Slide {i}: Encerramento\n\n{linhas_n[0]}\n")
@@ -1089,7 +1074,7 @@ for i in range(1, n + 1):
 partes_r.append("## Cola para as perguntas\n\n" + "\n".join(f"- {c}" for c in COLA[1:]) + "\n")
 (saida.parent / "roteiro-defesa-final.md").write_text("\n".join(partes_r), encoding="utf-8")
 
-# tempo estimado: só as falas (sem LEMBRETE, definições, divisórias, referências e encerramento)
+# tempo estimado: só as falas (sem LEMBRETE, definições, referências e encerramento)
 palavras = 0
 for t, tipo in zip(textos, TIPO):
     if tipo != "fala":
@@ -1098,6 +1083,6 @@ for t, tipo in zip(textos, TIPO):
         if par.startswith("LEMBRETE") or re.match(r"^(Guia de Kitchenham|PRISMA 2020):", par):
             continue
         palavras += len(par.split())
-print(f"ok: {n} slides ({sum(1 for t in TIPO if t == 'fala')} com fala, {TIPO.count('divisoria')} divisórias, "
-      f"{len(paginas)} de referências); {len(refs)} referências; {palavras} palavras faladas "
+print(f"ok: {n} slides ({sum(1 for t in TIPO if t == 'fala')} com fala, {len(paginas)} de referências); "
+      f"{len(refs)} referências citadas nos slides; {palavras} palavras faladas "
       f"≈ {palavras / 130:.1f} min a 130 palavras/min, {palavras / 145:.1f} min a 145")

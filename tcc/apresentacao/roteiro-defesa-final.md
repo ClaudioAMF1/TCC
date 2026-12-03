@@ -94,9 +94,9 @@ LEMBRETE (não precisa falar). Na mesma faixa de instalações, a razão de chan
 
 ## Slide 21: 4.1.3 Piloto dos detectores
 
-No piloto, testei três detectores em 20 pacotes. O A procura no código os SDKs da base do Exodus. O B usa a mesma base, mas procura endereços de internet dentro do pacote. O C faz o mesmo que o B, com a lista da Disconnect. As taxas foram diferentes: 75%, 95% e 80%. E 88 das 123 detecções do B pareciam falsos positivos. O kappa de Fleiss entre os três foi 0,52, moderado; sem esses casos, sobe para 0,69, substancial. Com só 20 pacotes, isso testa o instrumento, e não a hipótese.
+No piloto, com 20 pacotes, as taxas dos detectores foram diferentes: 75% no A, 95% no B e 80% no C. O B achou mais porque procura domínios no texto do pacote: um link para o Google Maps bastou para ele apontar o Google Ads, enquanto o A não encontrou o SDK no código. O kappa entre os três foi 0,52, abaixo do meu limiar; sem esses casos, sobe para 0,69. Por isso, o A, que procura o próprio código do SDK, é o candidato a detector principal. Com só 20 pacotes, isso testa o instrumento, e não a hipótese.
 
-LEMBRETE (não precisa falar). A contra B mostra o efeito do método (mesma base); B contra C mostra o efeito da base (mesmo método). B não é tráfego, é texto dentro do pacote: um link para maps.google.com bastou para apontar Google Ads. C usa só as categorias publicidade, análise de uso e impressão digital. Exodus Privacy: base aberta de rastreadores, com assinaturas de código e de rede. Disconnect: lista de domínios que coletam dados, separados por categoria.
+LEMBRETE (não precisa falar). C usa só as categorias publicidade, análise de uso e impressão digital da Disconnect. Exodus Privacy: base aberta de rastreadores, com assinaturas de código e de rede. Disconnect: lista de domínios que coletam dados, separados por categoria. A revisão das 223 detecções usou a evidência dos próprios detectores e não é uma referência independente.
 
 ## Slide 22: 4.1.5 Andamento da revisão sistemática
 

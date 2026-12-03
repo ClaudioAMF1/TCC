@@ -869,19 +869,28 @@ notas(s, "Na hora de buscar os pacotes, apareceu um problema. O AndroZoo, um ace
 
 # ---------------------------------------------------------------- 4.1.3 piloto dos detectores (fundo 13)
 s = nova(13, "4.1.3 Piloto dos detectores")
-barra_titulo(s, "PILOTO DOS DETECTORES", num="4.1.3", sub="Pacotes com ao menos um rastreador, por detector (20 pacotes)")
-barras(s, 0.75, 2.3, 6.1, 2.55, ["A · Exodus, código", "B · Exodus, domínios", "C · Disconnect, domínios"], [75, 95, 80],
+barra_titulo(s, "PILOTO DOS DETECTORES", num="4.1.3", sub="20 pacotes do AndroZoo: o piloto testa o instrumento, não a hipótese")
+# o método (detectores e escala de Landis e Koch) está no slide 3.4; aqui ficam só os resultados
+texto(s, 0.9, 2.35, 6.0, 0.32, [P("PACOTES COM AO MENOS UM RASTREADOR", 13, True, MID)])
+barras(s, 0.75, 2.65, 6.1, 2.3, ["A · Exodus, código", "B · Exodus, domínios", "C · Disconnect, domínios"], [75, 95, 80],
        [MID, NAVY, MID], ["75%", "95%", "80%"], maximo=112, tam_cat=15, tam_rot=18, gap=45)
-texto(s, 2.75, 4.85, 4.1, 0.3, [P("15, 19 e 16 de 20 pacotes", 12, False, GREY)])
+texto(s, 2.75, 4.95, 4.1, 0.3, [P("15, 19 e 16 de 20 pacotes", 12, False, GREY)])
 forma(s, 7.25, 2.35, 5.2, 1.75, NAVY)
-texto(s, 7.45, 2.4, 2.3, 1.65, [P("κ DE FLEISS", 13, True, MID), P("0,52", 48, True, WHITE), P("moderada", 15, False, PALE)], anchor="m")
+texto(s, 7.45, 2.4, 2.2, 1.65, [P("κ DE FLEISS", 13, True, MID), P("0,52", 44, True, WHITE),
+                               P("moderada, abaixo de 0,6", 12, False, PALE, spacing=0.95)], anchor="m")
 seta(s, 9.65, 3.05, 0.4, 0.32, MID)
-texto(s, 10.2, 2.4, 2.15, 1.65, [P("SEM OS POSSÍVEIS FALSOS POSITIVOS", 11, True, MID, spacing=0.95), P("0,69", 40, True, WHITE), P("substancial", 15, False, PALE)], anchor="m")
-texto(s, 7.25, 4.18, 5.2, 0.82, [R([("Ferramentas diferentes dão taxas diferentes. ", 14, True, NAVY),
-                                   ("A × B: mesma base, outro método; B × C: mesmo método, outra base. 88 de 123 detecções de B marcadas como possíveis falsos positivos.", 13, False, DARK)], spacing=0.95)])
-escala_landis(s, 1.6, 5.62, 10.85, marcas=[(0.52, "0,52"), (0.69, "0,69")], h=0.38)
-notas(s, "No piloto, testei três detectores em 20 pacotes. O A procura no código os SDKs da base do Exodus. O B usa a mesma base, mas procura endereços de internet dentro do pacote. O C faz o mesmo que o B, com a lista da Disconnect. As taxas foram diferentes: 75%, 95% e 80%. E 88 das 123 detecções do B pareciam falsos positivos. O kappa de Fleiss entre os três foi 0,52, moderado; sem esses casos, sobe para 0,69, substancial. Com só 20 pacotes, isso testa o instrumento, e não a hipótese.",
-      "LEMBRETE (não precisa falar). A contra B mostra o efeito do método (mesma base); B contra C mostra o efeito da base (mesmo método). B não é tráfego, é texto dentro do pacote: um link para maps.google.com bastou para apontar Google Ads. C usa só as categorias publicidade, análise de uso e impressão digital. Exodus Privacy: base aberta de rastreadores, com assinaturas de código e de rede. Disconnect: lista de domínios que coletam dados, separados por categoria.")
+texto(s, 10.2, 2.4, 2.15, 1.65, [P("SEM OS POSSÍVEIS FALSOS POSITIVOS", 11, True, MID, spacing=0.95), P("0,69", 40, True, WHITE),
+                                 P("substancial, acima de 0,6", 12, False, PALE, spacing=0.95)], anchor="m")
+texto(s, 7.25, 4.22, 5.2, 0.95, [R([("Por que o B achou mais? ", 14, True, NAVY),
+                                   ("Ele procura domínios no texto do pacote: um link para maps.google.com bastou para apontar “Google Ads”, "
+                                    "enquanto o A não encontrou o SDK no código. 88 das 123 detecções do B (71,5%) são possíveis falsos positivos.", 13, False, DARK)], spacing=0.95)])
+forma(s, 0.9, 5.42, 11.55, 0.82, PALE)
+icone(s, "ok", "marinho", 1.1, 5.6, 0.45)
+texto(s, 1.75, 5.42, 10.55, 0.82, [R([("O que o piloto mostrou: ", 15, True, NAVY),
+                                      ("o método de detecção muda a taxa. Por isso, o A, que procura o próprio código do SDK, é o candidato "
+                                       "a detector principal, a confirmar com o orientador antes da coleta.", 14, False, DARK)], spacing=0.95)], anchor="m")
+notas(s, "No piloto, com 20 pacotes, as taxas dos detectores foram diferentes: 75% no A, 95% no B e 80% no C. O B achou mais porque procura domínios no texto do pacote: um link para o Google Maps bastou para ele apontar o Google Ads, enquanto o A não encontrou o SDK no código. O kappa entre os três foi 0,52, abaixo do meu limiar; sem esses casos, sobe para 0,69. Por isso, o A, que procura o próprio código do SDK, é o candidato a detector principal. Com só 20 pacotes, isso testa o instrumento, e não a hipótese.",
+      "LEMBRETE (não precisa falar). C usa só as categorias publicidade, análise de uso e impressão digital da Disconnect. Exodus Privacy: base aberta de rastreadores, com assinaturas de código e de rede. Disconnect: lista de domínios que coletam dados, separados por categoria. A revisão das 223 detecções usou a evidência dos próprios detectores e não é uma referência independente.")
 
 # ---------------------------------------------------------------- 4.1.5 andamento da revisão (fundo 13)
 s = nova(13, "4.1.5 Andamento da revisão sistemática")

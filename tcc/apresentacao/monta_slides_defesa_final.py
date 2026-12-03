@@ -98,6 +98,7 @@ def _run(p, t, size, bold, cor, sub=False, italico=False):
     f.bold = bold
     f.italic = italico
     f.color.rgb = cor
+    r.font._rPr.set("lang", "pt-BR")
     if sub:
         r.font._rPr.set("baseline", "-25000")
     return r
@@ -685,17 +686,30 @@ notas(s, "Por que só Android? São três motivos. Primeiro, abrangência: segun
 # ---------------------------------------------------------------- 3.4 detecção e kappa de Fleiss (fundo 13)
 s = nova(13, "3.4 Detecção dos SDKs e κ de Fleiss")
 barra_titulo(s, "DETECÇÃO DOS SDKs E κ DE FLEISS", num="3.4", sub=f"Concordância entre os três detectores, descontado o acaso (Fleiss {ref('fleiss1971')})")
-forma(s, 0.9, 2.45, 4.9, 1.2, NAVY)
-texto(s, 0.9, 2.45, 4.9, 1.2, [R([("κ = (P", 30, True, WHITE), ("o", 30, True, WHITE, True), (" − P", 30, True, WHITE), ("e", 30, True, WHITE, True),
-                                   (") / (1 − P", 30, True, WHITE), ("e", 30, True, WHITE, True), (")", 30, True, WHITE)], align="c")], anchor="m")
-texto(s, 0.9, 3.78, 4.9, 0.8, [R([("1", 14, True, NAVY), (" = concordância total; ", 14, False, DARK), ("0", 14, True, NAVY), (" = igual ao acaso. Concordância alta não prova acerto: os três podem errar igual.", 14, False, DARK)], spacing=0.95)])
-defs = [[("P", 15, True, NAVY), ("o", 15, True, NAVY, True), (" — concordância observada: ", 15, True, NAVY), ("em cada aplicativo, a fração dos pares de detectores que concordam; depois, a média.", 15, False, DARK)],
-        [("P", 15, True, NAVY), ("e", 15, True, NAVY, True), (" — concordância esperada ao acaso: ", 15, True, NAVY), ("soma dos quadrados das proporções de “tem” e de “não tem”.", 15, False, DARK)],
-        [("Por que descontar o acaso? ", 15, True, NAVY), ("Se quase todo aplicativo tem rastreador, quem diz “tem” para tudo concorda sem medir nada.", 15, False, DARK)]]
-texto(s, 6.15, 2.45, 6.3, 2.2, [R(d, after=9, spacing=1.0) for d in defs])
-texto(s, 1.6, 4.72, 10.0, 0.32, [P(f"ESCALA DE LANDIS E KOCH {ref('landis1977')}", 13, True, MID)])
-escala_landis(s, 1.6, 5.45, 10.85)
-notas(s, "Para medir a concordância entre os três detectores, uso o kappa de Fleiss. Ele mede se vários avaliadores concordam, descontando o acordo que aconteceria por acaso; aqui, cada detector diz se o aplicativo tem ou não rastreador. Descontar o acaso importa porque, se quase todo aplicativo tem rastreador, concordar é fácil. Para ler o resultado, uso a escala de Landis e Koch, e meu limiar é 0,6, a passagem de moderada para substancial. O valor do piloto aparece nos resultados.",
+# à esquerda, os três detectores; à direita, o κ escrito em palavras; embaixo, a escala
+texto(s, 0.9, 2.4, 5.2, 0.32, [P("OS TRÊS DETECTORES", 13, True, MID)])
+detectores = [("A", "Exodus Privacy: ", "procura o código do SDK no pacote"),
+              ("B", "Exodus Privacy: ", "procura domínios no texto do pacote"),
+              ("C", "Disconnect: ", "outra base de domínios, no mesmo texto de B")]
+for k, (letra, base, metodo) in enumerate(detectores):
+    y0 = 2.78 + k * 0.58
+    forma(s, 0.9, y0, 0.5, 0.5, NAVY)
+    texto(s, 0.9, y0, 0.5, 0.5, [P(letra, 20, True, WHITE, "c")], anchor="m")
+    forma(s, 1.45, y0, 4.65, 0.5, PALE)
+    texto(s, 1.6, y0, 4.45, 0.5, [R([(base, 13, True, NAVY), (metodo, 13, False, DARK)])], anchor="m")
+texto(s, 0.9, 4.55, 5.2, 0.32, [R([("A × B: ", 13, True, NAVY), ("efeito do método  ·  ", 13, False, DARK),
+                                    ("B × C: ", 13, True, NAVY), ("efeito da base", 13, False, DARK)])], anchor="m")
+forma(s, 6.45, 2.4, 6.0, 1.3, NAVY)
+texto(s, 6.6, 2.4, 0.85, 1.3, [P("κ =", 28, True, WHITE)], anchor="m")
+texto(s, 7.4, 2.52, 4.95, 0.45, [P("acordo observado − acordo esperado ao acaso", 15, True, WHITE, "c")], anchor="m")
+forma(s, 7.55, 3.02, 4.65, 0.03, PALE)
+texto(s, 7.4, 3.1, 4.95, 0.45, [P("1 − acordo esperado ao acaso", 15, True, WHITE, "c")], anchor="m")
+texto(s, 6.45, 3.85, 6.0, 1.1, [R([("Por que descontar o acaso? ", 14, True, NAVY), ("Se quase todo aplicativo tem rastreador, quem diz “tem” para tudo concorda sem medir nada.", 14, False, DARK)], after=6, spacing=0.95),
+                                R([("1", 14, True, NAVY), (" = concordância total; ", 14, False, DARK), ("0", 14, True, NAVY),
+                                   (" = igual ao acaso. Concordância alta não prova acerto: os três podem errar igual.", 14, False, DARK)], spacing=0.95)])
+texto(s, 1.6, 5.0, 6.0, 0.32, [P(f"ESCALA DE LANDIS E KOCH {ref('landis1977')}", 13, True, MID)])
+escala_landis(s, 1.6, 5.72, 10.85, h=0.45)
+notas(s, "Para achar os SDKs, uso três detectores: o A procura o código do SDK; o B, domínios no texto do pacote, os dois com a base do Exodus; e o C usa outra base, a da Disconnect. Assim, A contra B mostra o efeito do método, e B contra C, o da base. A concordância entre eles é medida pelo kappa de Fleiss, que desconta o acordo por acaso: se quase todo aplicativo tem rastreador, concordar é fácil. Meu limiar é 0,6, a passagem de moderada para substancial na escala de Landis e Koch.",
       "LEMBRETE (não precisa falar). Fórmula por aplicativo: P i = soma de n ij vezes (n ij − 1), dividida por n vezes (n − 1), com n = 3 detectores e n ij = quantos deram a resposta j. P e = soma de p j ao quadrado, com p j = proporção de todas as respostas na categoria j. Junto do κ, reporto o IC95% e as concordâncias positiva e negativa, porque o κ fica instável quando quase todos os aplicativos estão na mesma categoria. Na revisão, a reclassificação às cegas da triagem usa o κ de Cohen, a versão para dois avaliadores, com a mesma escala.")
 
 # ---------------------------------------------------------------- 3.5 classificação das declarações (fundo 13)

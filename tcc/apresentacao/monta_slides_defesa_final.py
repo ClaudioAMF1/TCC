@@ -715,14 +715,18 @@ for k, (ic, cab, txt) in enumerate(sit):
     texto(s, 0.9, y0, 0.62, 0.7, [P(str(k + 1), 20, True, WHITE, "c")], anchor="m")
     icone(s, ic, "branco" if destaque else "marinho", 1.67, y0 + 0.15, 0.4)
     texto(s, 2.2, y0, 5.7, 0.7, [R([(cab + ": ", 15, True, WHITE if destaque else NAVY), (txt, 14, False, WHITE if destaque else DARK)], spacing=0.95)], anchor="m")
-forma(s, 8.35, 2.42, 4.1, 1.95, NAVY)
-texto(s, 8.5, 2.5, 3.8, 1.8, [P("TESTE DA HIPÓTESE", 13, True, MID, "c", after=6),
-                              P("proporção = (3) ÷ [(1) + (2) + (3)]", 18, True, WHITE, "c", after=6),
-                              P("H1 confirmada se der 10% ou mais, com IC95% agrupado por aplicativo", 13, False, PALE, "c", spacing=1.0)], anchor="m")
-rosca(s, 8.35, 4.55, 1.75, [81.6, 18.4], [NAVY, SILVER])
-texto(s, 8.35, 5.12, 1.75, 0.6, [P("81,6%", 17, True, NAVY, "c")], anchor="m")
-texto(s, 10.2, 4.6, 2.3, 1.65, [P("já verificado:", 13, True, NAVY), P("323 dos 396 candidatos têm política acessível", 13, False, DARK, spacing=1.0),
-                                P("(4) e (5) ficam à parte, nas análises de sensibilidade", 12, False, GREY, spacing=1.0)])
+# quadro da decisão: a proporção escrita como fração, em palavras, e a regra logo abaixo
+forma(s, 8.35, 2.42, 4.1, 2.58, NAVY)
+texto(s, 8.45, 2.55, 3.9, 0.35, [P("PROPORÇÃO QUE DECIDE A H1", 13, True, MID, "c")], anchor="m")
+texto(s, 8.45, 2.98, 3.9, 0.4, [P("pares na situação 3", 17, True, WHITE, "c")], anchor="m")
+forma(s, 8.85, 3.42, 3.1, 0.03, PALE)
+texto(s, 8.45, 3.5, 3.9, 0.4, [P("pares nas situações 1, 2 e 3", 17, True, WHITE, "c")], anchor="m")
+texto(s, 8.45, 4.02, 3.9, 0.55, [R([("10% ou mais: ", 14, True, PALE), ("H1 confirmada", 14, False, PALE)], "c"),
+                                 R([("menos de 10%: ", 14, True, PALE), ("H1 refutada", 14, False, PALE)], "c")], anchor="m")
+texto(s, 8.45, 4.6, 3.9, 0.32, [P("As situações 4 e 5 ficam fora da conta", 12, False, MID, "c")], anchor="m")
+# viabilidade já verificada
+texto(s, 8.35, 5.25, 1.25, 0.7, [P("81,6%", 28, True, NAVY)], anchor="m")
+texto(s, 9.65, 5.2, 2.8, 0.8, [P("dos candidatos já têm política de privacidade acessível (323 de 396)", 13, False, DARK, spacing=1.0)], anchor="m")
 notas(s, "Esta é a parte central do teste. Para cada par, leio a política de privacidade e a seção “Segurança dos dados” e escolho uma de cinco situações: o SDK é citado pelo nome; o tipo de dado e a finalidade estão declarados, mesmo sem o nome; não há declaração compatível; a informação é genérica demais; ou a política não está disponível. A proporção é a terceira situação dividida pelas três primeiras; se der 10% ou mais, a hipótese se confirma. As duas últimas ficam à parte, para não inflar nem esconder o problema. Não citar o nome do SDK, sozinho, não conta como omissão.")
 
 # ---------------------------------------------------------------- 3.8 protocolo da revisão sistemática (fundo 13)

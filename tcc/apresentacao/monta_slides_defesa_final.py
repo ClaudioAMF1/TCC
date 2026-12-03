@@ -421,7 +421,7 @@ for num, cab, lista in caps:
         texto(s, 6.6, y, 5.95, 0.34, [P(it, 15, False, DARK)], anchor="m")
         y += 0.34
     y += 0.1
-notas(s, "A apresentação segue as cinco seções do texto, na ordem do modelo do Capstone. Começo pela introdução, com o problema, a justificativa, os objetivos e a hipótese. Depois vem a revisão bibliográfica, com a fundamentação, os estudos de base e a lacuna. Em seguida, a metodologia, os resultados preliminares e as limitações. No fim, a conclusão.")
+notas(s, "A apresentação segue as cinco seções do texto: introdução, revisão bibliográfica, metodologia, resultados preliminares e conclusão.")
 
 # ================================================================ 1 INTRODUÇÃO
 
@@ -585,19 +585,27 @@ for parte, sub, linhas in [(1, "Rastreamento e declarações", est1), (2, "Aplic
     else:
         notas(s, "Os outros três estudaram aplicativos de governo. Samarasinghe e colegas examinaram 1.166 aplicativos de 71 países: 37% tinham rastreadores do Google, e 27% enviavam informações sensíveis a terceiros ou sem criptografia, mas o Brasil não aparece separado. Carlsson e colegas compararam o tráfego de 32 aplicativos públicos da Finlândia com as políticas e acharam divergências; é o estudo mais parecido com o meu. E Serrano e colegas acharam rastreadores em 402 de 595 aplicativos da COVID-19.")
 
-# ---------------------------------------------------------------- 2.2 o que os estudos mostram (fundo 13)
-s = nova(13, "2.2 O que os estudos mostram")
-barra_titulo(s, "O QUE OS ESTUDOS MOSTRAM", num="2.2")
-w, h = figura(s, "kollnig2021_fig3", 0.9, 1.95, h=3.85)
-texto(s, 0.9, 1.95 + h + 0.07, w, 0.5, [P(f"Empresas de rastreamento nos aplicativos em 2017 e 2020: pouca mudança após o GDPR. Fonte: Kollnig et al. {ref('kollnig2021before')}, Fig. 3.", 12, False, GREY, spacing=1.0)])
-xa = 0.9 + w + 0.35
+# ---------------------------------------------------------------- 2.2 o que os estudos mostram, 1/2: rastreamento e detecção (fundo 13)
+s = nova(13, "2.2 O que os estudos mostram (1/2)")
+barra_titulo(s, "O QUE OS ESTUDOS MOSTRAM (1/2)", num="2.2")
+w, h = figura(s, "kollnig2021_fig3", 0.9, 1.95, h=3.95)
+texto(s, 0.9, 1.95 + h + 0.07, w, 0.4, [P(f"Empresas de rastreamento nos aplicativos em 2017 e 2020: pouca mudança após o GDPR. Fonte: Kollnig et al. {ref('kollnig2021before')}, Fig. 3.", 12, False, GREY, spacing=1.0)])
+xa = 0.9 + w + 0.4
 wa = 12.45 - xa
-w2, h2 = figura(s, "andow2020_fig1", xa, 1.95, w=wa)
-texto(s, xa, 1.95 + h2 + 0.07, wa, 0.55, [P(f"O PoliCheck classifica cada fluxo de dados como consistente (claro ou vago) ou não (omitido, incorreto ou ambíguo) com a política. Fonte: Andow et al. {ref('andow2020')}, Fig. 1.", 12, False, GREY, spacing=1.0)])
-yz = 1.95 + h2 + 0.75
-w3, h3 = figura(s, "zhan2022_fig5", xa, yz, h=6.3 - yz)
-texto(s, xa + w3 + 0.2, yz, wa - w3 - 0.2, 6.3 - yz, [P(f"Taxa de detecção de bibliotecas de cinco ferramentas, em aplicativos com um ou vários arquivos DEX: de 3% a 60%. Fonte: Zhan et al. {ref('zhan2022')}, Fig. 5.", 12, False, GREY, spacing=1.0)], anchor="m")
-notas(s, "Algumas figuras desses estudos resumem o ponto. À esquerda, Kollnig e colegas: as mesmas empresas dominam o rastreamento antes e depois do GDPR. À direita, em cima, o PoliCheck de Andow e colegas classifica cada fluxo de dados como consistente ou não com a política; a minha classificação segue essa ideia, por par aplicativo–SDK. Embaixo, Zhan e colegas mostram que ferramentas de detecção chegam a taxas muito diferentes.")
+w2, h2 = figura(s, "zhan2022_fig5", xa, 1.95, w=wa)
+texto(s, xa, 1.95 + h2 + 0.07, wa, 0.5, [P(f"Taxa de detecção de bibliotecas de cinco ferramentas, em aplicativos com um ou vários arquivos DEX: de 3% a 60%. Fonte: Zhan et al. {ref('zhan2022')}, Fig. 5.", 12, False, GREY, spacing=1.0)])
+forma(s, xa, 5.5, wa, 0.72, PALE)
+texto(s, xa + 0.15, 5.5, wa - 0.3, 0.72, [R([("Neste projeto: ", 14, True, NAVY), ("três detectores nos mesmos pacotes e a concordância entre eles medida pelo κ (Seção 3.4).", 14, False, DARK)], spacing=0.95)], anchor="m")
+notas(s, "Algumas figuras resumem o ponto. À esquerda, Kollnig e colegas: as mesmas empresas dominam o rastreamento antes e depois do GDPR. À direita, Zhan e colegas mostram que ferramentas de detecção chegam a taxas muito diferentes; por isso uso três detectores e meço a concordância entre eles.")
+
+# ---------------------------------------------------------------- 2.2 o que os estudos mostram, 2/2: declarado × detectado (fundo 13)
+s = nova(13, "2.2 O que os estudos mostram (2/2)")
+barra_titulo(s, "O QUE OS ESTUDOS MOSTRAM (2/2)", num="2.2")
+w, h = figura(s, "andow2020_fig1", 0.9, 1.95, w=11.55)
+texto(s, 0.9, 1.95 + h + 0.07, w, 0.4, [P(f"O PoliCheck classifica cada fluxo de dados como consistente (claro ou vago) ou não (omitido, incorreto ou ambíguo) com a política. Fonte: Andow et al. {ref('andow2020')}, Fig. 1.", 12, False, GREY, spacing=1.0)])
+forma(s, 0.9, 5.5, 11.55, 0.72, PALE)
+texto(s, 1.05, 5.5, 11.25, 0.72, [R([("Neste projeto: ", 14, True, NAVY), ("a mesma ideia, por par aplicativo–SDK: o que o SDK trata é comparado com a política de privacidade e a seção “Segurança dos dados” (Seção 3.5).", 14, False, DARK)], spacing=0.95)], anchor="m")
+notas(s, "E esta é a figura do PoliCheck, de Andow e colegas: cada fluxo de dados é classificado como consistente ou não com a política. A minha classificação segue essa ideia, por par aplicativo–SDK.")
 
 # ---------------------------------------------------------------- 2.2.4 lacuna e contribuição (fundo 13)
 s = nova(13, "2.2.4 Lacuna e contribuição")

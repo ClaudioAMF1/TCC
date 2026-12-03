@@ -8,7 +8,7 @@ Bom dia. Meu nome é Claudio, e meu orientador é o professor Eduardo. Meu traba
 
 ## Slide 2: Agenda
 
-A apresentação segue as cinco seções do texto, na ordem do modelo do Capstone. Começo pela introdução, com o problema, a justificativa, os objetivos e a hipótese. Depois vem a revisão bibliográfica, com a fundamentação, os estudos de base e a lacuna. Em seguida, a metodologia, os resultados preliminares e as limitações. No fim, a conclusão.
+A apresentação segue as cinco seções do texto: introdução, revisão bibliográfica, metodologia, resultados preliminares e conclusão.
 
 ## Slide 3: Motivação
 
@@ -44,33 +44,37 @@ Nos trabalhos correlatos, separei seis estudos, com o que cada um buscava, o que
 
 Os outros três estudaram aplicativos de governo. Samarasinghe e colegas examinaram 1.166 aplicativos de 71 países: 37% tinham rastreadores do Google, e 27% enviavam informações sensíveis a terceiros ou sem criptografia, mas o Brasil não aparece separado. Carlsson e colegas compararam o tráfego de 32 aplicativos públicos da Finlândia com as políticas e acharam divergências; é o estudo mais parecido com o meu. E Serrano e colegas acharam rastreadores em 402 de 595 aplicativos da COVID-19.
 
-## Slide 11: 2.2 O que os estudos mostram
+## Slide 11: 2.2 O que os estudos mostram (1/2)
 
-Algumas figuras desses estudos resumem o ponto. À esquerda, Kollnig e colegas: as mesmas empresas dominam o rastreamento antes e depois do GDPR. À direita, em cima, o PoliCheck de Andow e colegas classifica cada fluxo de dados como consistente ou não com a política; a minha classificação segue essa ideia, por par aplicativo–SDK. Embaixo, Zhan e colegas mostram que ferramentas de detecção chegam a taxas muito diferentes.
+Algumas figuras resumem o ponto. À esquerda, Kollnig e colegas: as mesmas empresas dominam o rastreamento antes e depois do GDPR. À direita, Zhan e colegas mostram que ferramentas de detecção chegam a taxas muito diferentes; por isso uso três detectores e meço a concordância entre eles.
 
-## Slide 12: 2.2.4 Lacuna e contribuição
+## Slide 12: 2.2 O que os estudos mostram (2/2)
+
+E esta é a figura do PoliCheck, de Andow e colegas: cada fluxo de dados é classificado como consistente ou não com a política. A minha classificação segue essa ideia, por par aplicativo–SDK.
+
+## Slide 13: 2.2.4 Lacuna e contribuição
 
 Juntando esses estudos, aparecem três lacunas, e cada uma vira uma contribuição. Primeiro, o caso brasileiro: há estudos de um aplicativo por vez, mas ninguém mediu o conjunto; o trabalho analisa os 376 aplicativos classificados como oficiais, das três esferas. Segundo, o confronto entre o declarado e o encontrado já foi feito em outros contextos, mas não aqui; o trabalho classifica cada par e testa a hipótese. Terceiro, o instrumento: o trabalho mede quanto o resultado depende do detector. E uma divergência não prova infração à LGPD; é um indício a ser examinado.
 
-## Slide 13: 3 Etapas do método
+## Slide 14: 3 Etapas do método
 
 O estudo é quantitativo e observacional, em seis etapas, e cada uma atende a um objetivo. Primeiro, a seleção dos aplicativos. Depois, o download da versão atual, com o hash, que é a impressão digital do arquivo. Em seguida, a detecção dos SDKs com três detectores e a classificação das declarações. A quinta etapa observa o tráfego de uma parte dos aplicativos num emulador Android, com o mitmproxy, que registra as conexões. Por fim, a análise estatística decide a hipótese.
 
-## Slide 14: 3.1 Por que só Android
+## Slide 15: 3.1 Por que só Android
 
 Por que só Android? São três motivos. Primeiro, abrangência: segundo a StatCounter, o Android está em 73,76% dos celulares no Brasil. Segundo, acesso ao código: no iPhone, os aplicativos são criptografados e não há ferramenta pública para baixá-los em escala. Terceiro, a hipótese usa a seção “Segurança dos dados”, que só existe na Google Play. Isso não quer dizer que o iPhone seja mais seguro: a figura de Kollnig e colegas mostra rastreamento nas duas plataformas. O iOS fica como trabalho futuro.
 
-## Slide 15: 3.4 Detecção dos SDKs e κ de Fleiss
+## Slide 16: 3.4 Detecção dos SDKs e κ de Fleiss
 
 Para achar os SDKs, uso três detectores: o A procura o código do SDK; o B, domínios no texto do pacote, os dois com a base do Exodus; e o C usa outra base, a da Disconnect. Assim, A contra B mostra o efeito do método, e B contra C, o da base. A concordância entre eles é medida pelo kappa de Fleiss, que desconta o acordo por acaso: se quase todo aplicativo tem rastreador, concordar é fácil. Meu limiar é 0,6, a passagem de moderada para substancial na escala de Landis e Koch.
 
 LEMBRETE (não precisa falar). Fórmula por aplicativo: P i = soma de n ij vezes (n ij − 1), dividida por n vezes (n − 1), com n = 3 detectores e n ij = quantos deram a resposta j. P e = soma de p j ao quadrado, com p j = proporção de todas as respostas na categoria j. Junto do κ, reporto o IC95% e as concordâncias positiva e negativa, porque o κ fica instável quando quase todos os aplicativos estão na mesma categoria. Na revisão, a reclassificação às cegas da triagem usa o κ de Cohen, a versão para dois avaliadores, com a mesma escala.
 
-## Slide 16: 3.5 Classificação das declarações
+## Slide 17: 3.5 Classificação das declarações
 
 Esta é a parte central do teste. Para cada par, leio a política de privacidade e a seção “Segurança dos dados” e escolho uma de cinco situações: o SDK é citado pelo nome; o tipo de dado e a finalidade estão declarados, mesmo sem o nome; não há declaração compatível; a informação é genérica demais; ou a política não está disponível. A proporção é a terceira situação dividida pelas três primeiras; se der 10% ou mais, a hipótese se confirma. As duas últimas ficam à parte, para não inflar nem esconder o problema. Não citar o nome do SDK, sozinho, não conta como omissão.
 
-## Slide 17: 3.8 Protocolo da revisão sistemática
+## Slide 18: 3.8 Protocolo da revisão sistemática
 
 Para a literatura, fiz uma revisão sistemática, uma busca planejada e documentada. Segui o guia de Kitchenham: antes de buscar, escrevi um protocolo com as perguntas, as bases, as palavras de busca e os critérios; e o resultado segue o PRISMA 2020. Foram 15 buscas em quatro bases, de 2018 a 2026, exigindo um termo do tema no título. Para testar as buscas, separei estudos que tinham de aparecer: dos quatro que continuam no escopo, elas acharam os três que estão no Scopus.
 
@@ -78,43 +82,43 @@ Guia de Kitchenham: divide a revisão em planejamento (questões e protocolo), c
 
 PRISMA 2020: padroniza o relato da revisão num fluxograma, da identificação dos registros e remoção de duplicatas até a triagem, a leitura completa e os estudos incluídos.
 
-## Slide 18: 3.11 Cronograma do Capstone II
+## Slide 19: 3.11 Cronograma do Capstone II
 
 A execução fica para o Capstone II. Em fevereiro, termino a revisão e reviso a lista de aplicativos, testando o download e o emulador. Em março, baixo os pacotes e rodo os detectores. Entre março e abril, classifico as declarações. Em abril, registro o tráfego da subamostra no emulador. Em maio, faço a análise e decido sobre a hipótese, avisando os órgãos se houver achado grave. Em junho, escrevo, publico os dados e defendo.
 
-## Slide 19: 4.1.1 Aplicativos selecionados
+## Slide 20: 4.1.1 Aplicativos selecionados
 
 Agora, os resultados preliminares, da preparação do estudo. Para montar a lista, busquei 21 termos ligados a serviço público na Google Play e depois o catálogo de cada publicador oficial. Foram 396 candidatos. Pelo nome jurídico de quem publica, ficaram 376 oficiais: 85 federais, 199 estaduais e 92 municipais. Saíram 20, de empresas privadas ou de contas de pessoa física. A lista é preliminar e será revista antes da coleta.
 
-## Slide 20: 4.1.2 Fonte dos pacotes
+## Slide 21: 4.1.2 Fonte dos pacotes
 
 Na hora de buscar os pacotes, apareceu um problema. O AndroZoo, um acervo acadêmico, tinha só 92 dos 396 aplicativos do governo, 23,2%, contra 84,2% dos comerciais. Dependendo só dele, a maioria ficaria de fora. Por isso, a fonte principal será a versão atual da Google Play, que é a que o cidadão instala, baixada com o apkeep, uma ferramenta aberta, com uma conta criada só para a pesquisa. Registro o hash, a versão, a data e o motivo de cada falha. O AndroZoo fica para a reprodutibilidade.
 
 LEMBRETE (não precisa falar). Na mesma faixa de instalações, a razão de chances de um aplicativo do governo estar no acervo é 0,13 (IC95% de 0,07 a 0,24). Quando o aplicativo vem dividido em vários pacotes, guardo o APK base, que tem o código. O apkeep é da Electronic Frontier Foundation (EFF). Não redistribuo os pacotes.
 
-## Slide 21: 4.1.3 Piloto dos detectores
+## Slide 22: 4.1.3 Piloto dos detectores
 
 No piloto, com 20 pacotes, as taxas dos detectores foram diferentes: 75% no A, 95% no B e 80% no C. O B achou mais porque procura domínios no texto do pacote: um link para o Google Maps bastou para ele apontar o Google Ads, enquanto o A não encontrou o SDK no código. O kappa entre os três foi 0,52, abaixo do meu limiar; sem esses casos, sobe para 0,69. Por isso, o A, que procura o próprio código do SDK, é o candidato a detector principal. Com só 20 pacotes, isso testa o instrumento, e não a hipótese.
 
 LEMBRETE (não precisa falar). C usa só as categorias publicidade, análise de uso e impressão digital da Disconnect. Exodus Privacy: base aberta de rastreadores, com assinaturas de código e de rede. Disconnect: lista de domínios que coletam dados, separados por categoria. A revisão das 223 detecções usou a evidência dos próprios detectores e não é uma referência independente.
 
-## Slide 22: 4.1.5 Andamento da revisão sistemática
+## Slide 23: 4.1.5 Andamento da revisão sistemática
 
 Na revisão, fiz as buscas e a triagem. As buscas trouxeram 396 resultados, 312 sem repetidos, e pelo título e pelo resumo selecionei 148. Para concentrar a leitura no que a hipótese testa, restringi o escopo ao declarado contra o detectado e aos aplicativos de governo; dos que vieram das outras buscas, dez voltaram pelo título e pelo resumo, como os do Monitora Covid-19 e do Conecte SUS. Ficaram 100, sendo 70 com indicação de inclusão e 30 com dúvida. No Capstone II, os 30 com dúvida passam por uma segunda triagem, e a leitura completa começa pelos 70.
 
-## Slide 23: 4.2 e 4.3 Resultados esperados e limitações
+## Slide 24: 4.2 e 4.3 Resultados esperados e limitações
 
 Ao final do Capstone II, espero ter a proporção de pares sem declaração, com a decisão sobre a hipótese, os destinos dos dados na subamostra e um conjunto de dados reprodutível. Sobre as limitações: achar o SDK no código não prova envio de dados, e por isso registro o tráfego de uma subamostra no emulador. As políticas falam de tipos de dados, e não do nome do SDK, então não citar o nome não conta como omissão. E uma divergência não prova infração à LGPD; é um indício.
 
-## Slide 24: 5 Conclusão
+## Slide 25: 5 Conclusão
 
 Para concluir: o problema está definido, o método é viável, e a hipótese está pronta para ser testada no Capstone II. O foco é medir o quanto o que os aplicativos públicos declaram sobre os dados bate com o que está dentro deles e, onde der para observar, com o que eles enviam. Obrigado.
 
-## Slide 25: Referências
+## Slide 26: Referências
 
 Não é para ler. São as referências citadas nos slides, com a mesma numeração do texto do TCC (padrão IEEE do modelo do Capstone); a lista completa está no texto. Pode passar direto para o slide de encerramento.
 
-## Slide 26: Encerramento
+## Slide 27: Encerramento
 
 Slide de encerramento do template. Pode ficar na tela durante as perguntas.
 

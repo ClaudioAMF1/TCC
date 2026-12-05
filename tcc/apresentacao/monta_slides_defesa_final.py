@@ -379,15 +379,16 @@ COLA = [
     "Como vai observar o tráfego sem celular Android? No emulador do Android Studio, no computador, com o mitmproxy registrando as conexões. Abro cada aplicativo sem login, sem conta pessoal. Se um aplicativo não funcionar no emulador, registro o motivo e reporto quantos foram.",
     "Por que uma hipótese só? Para concentrar o trabalho no que dá para provar no Capstone II: as declarações. A comparação dos aplicativos com dados sensíveis saiu do projeto.",
     "O κ de 0,52 não é baixo? É moderado. Por isso a concordância entre detectores é uma checagem do instrumento, com limiar de 0,6, e não uma hipótese.",
+    "A classificação das políticas não fica subjetiva? Os critérios das cinco situações serão fixados antes da coleta, com exemplos para separar “informação insuficiente” de “ausência de declaração compatível”. Por sugestão do orientador, posso usar mais de um LLM numa primeira classificação e conferir eu mesmo os casos em que eles divergem; a regra fica registrada no plano de análise, antes da coleta.",
     "Ter o SDK no aplicativo prova que dados foram enviados? Não. O envio só é observado na análise de tráfego de uma parte dos aplicativos.",
     "Quais são os riscos? Bloqueio do download na Google Play (teste em cinco aplicativos em fevereiro); aplicativo que não roda no emulador (motivo registrado e proporção reportada); κ instável com prevalência alta (reporto também as concordâncias positiva e negativa); política genérica (as cinco situações da classificação); achado grave (comunicação prévia ao órgão e, se couber, ao CTIR Gov e à ANPD, com o orientador).",
     "Por que a revisão caiu de 1.531 para 396? Exigi um termo do tema no título, comecei em 2018, quando o GDPR passou a valer e a LGPD foi sancionada, e tirei a questão sobre detecção de bibliotecas, que ficou como fundo no referencial. Os estudos de controle dentro desse escopo continuaram sendo achados.",
     "Você já leu os artigos da revisão? Ainda não. Fiz as buscas e a triagem por título e resumo, que selecionou 148 registros; com o escopo restrito às duas questões centrais, ficaram 100. No Capstone II, em fevereiro, os 30 com dúvida passam por uma segunda triagem, pela introdução e pela conclusão, e a leitura completa começa pelos 70 com indicação de inclusão, antes de qualquer resultado.",
+    "Como garante a triagem, se fez sozinho? Vou triar de novo 32 registros sorteados (10% dos 312), sem ver a decisão anterior, e comparar as duas classificações pelo κ de Cohen; abaixo de 0,6, sorteio outros 32.",
     "Por que a revisão ficou só com duas questões? Para concentrar a leitura no que a hipótese testa: o confronto entre o declarado e o detectado e os aplicativos de governo. A prevalência de rastreadores é contexto, e a parte jurídica se apoia na LGPD e nos guias da ANPD. Não cortei só pela busca de origem: conferi pelo título e pelo resumo os 58 que vieram só das buscas retiradas, e 10 voltaram, como os estudos do Monitora Covid-19, do Conecte SUS e do NZ COVID Tracer. Os estudos só de prevalência continuam citados no texto.",
     "Quantos estudos você espera incluir? Ainda não dá para dizer: o número sai da segunda triagem e da leitura completa, com os critérios do protocolo. Por isso o fluxograma só tem contagens até a triagem.",
     "Por que 67 referências? São 36 artigos sobre o tema, 3 textos sobre soberania digital e 28 de leis, guias da ANPD, documentação da Google Play, ferramentas e métodos (estatística e protocolo da revisão).",
     "De onde vêm as figuras? Dos artigos citados, de acesso aberto, com a fonte embaixo de cada uma: Kollnig et al. (2021 e 2022), Andow et al. (2020) e Zhan et al. (2022). O gráfico das empresas de rastreamento é refeito a partir da Tabela 1 de Binns et al. (2018).",
-    "Por que o texto mudou de formato? A disciplina pede o modelo LaTeX do Capstone do IDP: cinco seções e citações numeradas no padrão IEEE. O conteúdo é o mesmo; os resultados da preparação passaram para a seção de resultados.",
     "Se não souber: “Isso ainda não medi; está previsto para o Capstone II.”",
 ]
 
@@ -402,7 +403,7 @@ texto(s, 8.75, 2.6, 4.1, 2.4, [P("PROJETO CAPSTONE I", 20, True, WHITE, after=6)
                                P("Defesa final", 18, False, LIGHT, after=18),
                                P("Ciência da Computação", 16, False, PALE),
                                P("IDP · 2026", 16, False, PALE)])
-notas(s, "Bom dia. Meu nome é Claudio, e meu orientador é o professor Eduardo. Meu trabalho trata do rastreamento por terceiros nos aplicativos do governo brasileiro. Esses aplicativos trazem código de outras empresas, que pode coletar dados de quem usa. Quero descobrir que código é esse e se o governo avisa o cidadão sobre ele.")
+notas(s, "Bom dia. Meu nome é Claudio, e meu orientador é o professor Eduardo. Meu trabalho trata do rastreamento por terceiros nos aplicativos do governo brasileiro: quero descobrir que código de outras empresas está dentro deles e se o governo avisa o cidadão sobre isso.")
 
 # ---------------------------------------------------------------- agenda (fundo 9)
 s = nova(9, "Agenda")
@@ -422,7 +423,7 @@ for num, cab, lista in caps:
         texto(s, 6.6, y, 5.95, 0.34, [P(it, 15, False, DARK)], anchor="m")
         y += 0.34
     y += 0.1
-notas(s, "A apresentação segue as cinco seções do texto: introdução, revisão bibliográfica, metodologia, resultados preliminares e conclusão.")
+notas(s, "A apresentação segue as cinco seções do texto: introdução, revisão bibliográfica, metodologia, resultados e discussão, e conclusão.")
 
 # ================================================================ 1 INTRODUÇÃO
 
@@ -485,7 +486,7 @@ for x0, w0, ic, cic, ccab, ctxt, cab, txt in colj:
     icone(s, ic, cic, x0, 1.95, 0.85)
     texto(s, x0, 3.0, w0, 0.55, [P(cab, 24, True, ccab)])
     texto(s, x0, 3.65, w0, 2.65, [P(txt, 17, False, ctxt, spacing=1.05)])
-notas(s, "Por que isso importa? Primeiro, pela lei e pelo cidadão: a LGPD protege dados sensíveis, como os de saúde, cobra finalidade pública, e o cidadão nem sempre tem alternativa ao aplicativo oficial. Segundo, pela soberania de dados: o rastreamento se concentra em poucas empresas estrangeiras. Terceiro, por uma razão de método: ferramentas diferentes acham quantidades diferentes de rastreadores, e é preciso medir isso.")
+notas(s, "Por que isso importa? Primeiro, pela lei e pelo cidadão: a LGPD protege dados sensíveis, como os de saúde, cobra finalidade pública, e o cidadão nem sempre tem alternativa ao aplicativo oficial. Segundo, pela soberania de dados: o rastreamento se concentra em poucas empresas estrangeiras, e depender delas reduz a margem do Estado para decidir sobre os dados dos seus próprios serviços. Terceiro, por uma razão de método: ferramentas diferentes acham quantidades diferentes de rastreadores, e é preciso medir isso.")
 
 # ---------------------------------------------------------------- 1.3 objetivos (fundo 13)
 s = nova(13, "1.3 Objetivos")
@@ -526,7 +527,7 @@ barras(s, 6.95, 2.25, 5.5, 2.15, [f"Andow et al. {ref('andow2020')}", f"Samarasi
        [42.4, 27.0, 10.0], [NAVY, NAVY, MID], ["42,4%", "27%", "10%"], maximo=60, tam_cat=14, tam_rot=16, gap=45)
 texto(s, 7.05, 4.42, 5.4, 0.95, [P("Andow: até 42,4% dos aplicativos omitiam ou declaravam errado fluxos de dados sensíveis (13.796). Samarasinghe: aplicativos de governo que enviavam informação sensível a terceiros ou sem criptografia (1.166).", 12, False, GREY, spacing=1.0)])
 texto(s, 7.05, 5.45, 5.4, 0.9, [R([(f"Também apoiam: ", 13, True, NAVY), (f"Carlsson et al. {ref('carlsson2022')}, políticas que divergiam dos dados enviados em 32 aplicativos públicos finlandeses; Kollnig et al. {ref('kollnig2022ios')}, falta de transparência sobre o rastreamento no Android e no iOS.", 13, False, DARK)], spacing=1.0)])
-notas(s, "A pesquisa tem uma hipótese só, construída a partir da literatura. Andow e colegas analisaram quase 14 mil aplicativos e viram que até 42,4% omitiam ou declaravam errado para onde iam dados sensíveis. Samarasinghe e colegas, em 1.166 aplicativos de governo, viram que 27% enviavam informações sensíveis a terceiros ou sem criptografia. Carlsson e colegas e Kollnig e colegas também apontaram divergências e falta de transparência. Daí a hipótese: pelo menos 10% dos pares aplicativo–SDK não terão declaração compatível; ela se confirma se a proporção for de 10% ou mais. O patamar é baixo de propósito: aquelas taxas contam aplicativos, e eu conto pares.",
+notas(s, "A pesquisa tem uma hipótese só, construída a partir da literatura. Andow e colegas analisaram quase 14 mil aplicativos e viram que até 42,4% omitiam ou declaravam errado para onde iam dados sensíveis. Samarasinghe e colegas, em 1.166 aplicativos de governo, viram que 27% enviavam informações sensíveis a terceiros ou sem criptografia. Carlsson e colegas, na Finlândia, e Kollnig e colegas, no Android e no iOS, também apontaram divergências e falta de transparência. Daí a hipótese: pelo menos 10% dos pares aplicativo–SDK não terão declaração compatível; ela se confirma se a proporção for de 10% ou mais. O patamar foi fixado antes de qualquer dado e é baixo de propósito: aquelas taxas contam aplicativos, e eu conto pares.",
       "LEMBRETE (não precisa falar). Como analiso todos os aplicativos oficiais, e não uma amostra, a decisão usa a proporção encontrada. O intervalo de confiança de 95% só mostra a precisão; ele é calculado agrupando por aplicativo, porque os pares do mesmo aplicativo usam a mesma política. Se der menos de 10%, só dá para dizer que ficou abaixo do meu patamar, não que o governo é mais transparente que nos outros estudos. O 10% é um critério do estudo, não um limite da LGPD.")
 
 # ================================================================ 2 REVISÃO BIBLIOGRÁFICA
@@ -562,7 +563,7 @@ for k, (art, txt) in enumerate([("Art. 6º, VI", "transparência ao titular"),
     texto(s, x0, y0, 1.15, 0.78, [P(art, 14, True, WHITE, "c")], anchor="m")
     texto(s, x0 + 1.28, y0, CWf - 1.28, 0.78, [P(txt, 14, False, DARK, spacing=0.95)], anchor="m")
 texto(s, x0, 6.3 - 0.0, CWf, 0.3, [P(f"LGPD {ref('brasil2018')}; guias da ANPD {ref('anpd2023', 'anpd2022')}", 12, False, GREY)])
-notas(s, "Na fundamentação, três conceitos. O rastreamento por terceiros: SDKs que coletam dados de uso e permitem acompanhar o usuário; Binns e colegas acharam empresas do grupo do Google em 88% dos aplicativos, e todas as maiores são dos Estados Unidos. A detecção: a análise estática olha o código, e a dinâmica observa o tráfego. E a LGPD, que exige transparência, informação sobre o compartilhamento e, no poder público, a publicação da finalidade e das práticas. Na prática, essa transparência chega ao cidadão pela política de privacidade e pela seção Segurança dos dados, que o próprio desenvolvedor preenche e o Google não verifica; é isso que eu comparo com o que está no pacote.")
+notas(s, "Na fundamentação, três conceitos. O rastreamento por terceiros: SDKs que coletam dados de uso e permitem acompanhar o usuário; Binns e colegas acharam empresas do grupo do Google em 88% dos aplicativos, e todas as maiores são dos Estados Unidos. A detecção: a análise estática olha o código, e a dinâmica observa o tráfego. E a LGPD, que exige transparência, informação sobre o compartilhamento e, no poder público, a publicação da finalidade e das práticas. Na prática, essa transparência chega ao cidadão pela política de privacidade e pela seção “Segurança dos dados”, que o próprio desenvolvedor preenche e que a revisão do Google não foi feita para conferir; é isso que eu comparo com o que está no pacote.")
 
 # ---------------------------------------------------------------- 2.2 trabalhos correlatos (fundo 13)
 CAB_EST = ["Estudo", "O que buscavam", "O que foi feito", "Como foi feito", "Resultados"]
@@ -582,9 +583,9 @@ for parte, sub, linhas in [(1, "Rastreamento e declarações", est1), (2, "Aplic
     barra_titulo(s, f"TRABALHOS CORRELATOS ({parte}/2)", sub=sub, num="2.2")
     tabela(s, 0.65, 2.35, LARG_EST, CAB_EST, linhas, size=15, cab_size=15, alt_h=1.1)
     if parte == 1:
-        notas(s, "Nos trabalhos correlatos, separei seis estudos, com o que cada um buscava, o que fez, como fez e o que achou. Binns e colegas acharam rastreamento na maioria de 959 mil aplicativos, concentrado em poucas empresas. Kollnig e colegas compararam aplicativos de antes e de depois do GDPR, o regulamento europeu, e viram pouca mudança. E Andow e colegas compararam o que os aplicativos enviam com o que as políticas dizem: até 42,4% omitiam ou declaravam errado. É dessa linha que vem o meu método.")
+        notas(s, "Nos trabalhos correlatos, separei seis estudos. Binns e colegas acharam rastreamento na maioria de 959 mil aplicativos, concentrado em poucas empresas. Kollnig e colegas compararam aplicativos de antes e de depois do GDPR, o regulamento europeu, e viram pouca mudança. E Andow e colegas, que citei na hipótese, compararam o que os aplicativos enviam com o que as políticas dizem; é dessa linha que vem o meu método.")
     else:
-        notas(s, "Os outros três estudaram aplicativos de governo. Samarasinghe e colegas examinaram 1.166 aplicativos de 71 países: 37% tinham rastreadores do Google, e 27% enviavam informações sensíveis a terceiros ou sem criptografia, mas o Brasil não aparece separado. Carlsson e colegas compararam o tráfego de 32 aplicativos públicos da Finlândia com as políticas e acharam divergências; é o estudo mais parecido com o meu. E Serrano e colegas acharam rastreadores em 402 de 595 aplicativos da COVID-19.")
+        notas(s, "Os outros três estudaram aplicativos de governo. Samarasinghe e colegas examinaram 1.166 aplicativos de 71 países, mas o Brasil não aparece separado. Carlsson e colegas compararam o tráfego de 32 aplicativos públicos da Finlândia com as políticas e acharam divergências; é o estudo mais parecido com o meu. E Serrano e colegas acharam rastreadores em 402 de 595 aplicativos da COVID-19.")
 
 # ---------------------------------------------------------------- 2.2 o que os estudos mostram, 1/2: rastreamento e detecção (fundo 13)
 s = nova(13, "2.2 O que os estudos mostram (1/2)")
@@ -643,7 +644,7 @@ for i, (ic, eixo, cel) in enumerate(eixos):
         if j < 2:
             seta(s, x0 + CW + 0.06, y0 + RH / 2 - 0.14, 0.28, 0.28)
 texto(s, 1.5, 6.15, 10.95, 0.3, [P(f"Bases: Samarasinghe et al. {ref('samarasinghe2022')}; Lemos et al. {ref('lemos2022')}; Vaz et al. {ref('vaz2022')}; Andow et al. {ref('andow2020')}; Carlsson et al. {ref('carlsson2022')}; Zhan et al. {ref('zhan2022')}.", 12, False, GREY)])
-notas(s, "Juntando esses estudos, aparecem três lacunas, e cada uma vira uma contribuição. Primeiro, o caso brasileiro: há estudos de um aplicativo por vez, mas ninguém mediu o conjunto; o trabalho analisa os 376 aplicativos classificados como oficiais, das três esferas. Segundo, o confronto entre o declarado e o encontrado já foi feito em outros contextos, mas não aqui; o trabalho classifica cada par e testa a hipótese. Terceiro, o instrumento: o trabalho mede quanto o resultado depende do detector. E uma divergência não prova infração à LGPD; é um indício a ser examinado.")
+notas(s, "Juntando esses estudos, aparecem três lacunas, e cada uma vira uma contribuição. Primeiro, o caso brasileiro: há estudos de um aplicativo por vez, mas ninguém mediu o conjunto; o trabalho analisa os 376 aplicativos classificados como oficiais, das três esferas. Segundo, o confronto entre o declarado e o encontrado já foi feito em outros contextos, mas não aqui; o trabalho classifica cada par e testa a hipótese. Terceiro, o instrumento: o trabalho mede quanto o resultado depende do detector.")
 
 # ================================================================ 3 METODOLOGIA
 
@@ -774,7 +775,7 @@ for k, (ic, cab, txt) in enumerate(blocos):
     texto(s, x0 + 0.2, 4.42, 3.15, 1.35, [P(txt, 14, False, DARK, spacing=1.0)])
 texto(s, 1.0, 6.0, 11.25, 0.3, [P(f"Etapas do guia de Kitchenham e Charters {ref('kitchenham2007')}; fluxo relatado no formato "
                                   f"PRISMA 2020 {ref('page2021')}.", 12, False, GREY)])
-notas(s, "Para a literatura, fiz uma revisão sistemática, uma busca planejada e documentada. Segui o guia de Kitchenham: antes de buscar, escrevi um protocolo com as perguntas, as bases, as palavras de busca e os critérios; e o resultado segue o PRISMA 2020. Foram 15 buscas em quatro bases, de 2018 a 2026, exigindo um termo do tema no título. Para testar as buscas, separei estudos que tinham de aparecer: dos quatro que continuam no escopo, elas acharam os três que estão no Scopus.",
+notas(s, "Para a literatura, estou fazendo uma revisão sistemática, uma busca planejada e documentada. Segui o guia de Kitchenham: antes de buscar, escrevi um protocolo com as perguntas, as bases, as palavras de busca e os critérios; e o resultado segue o PRISMA 2020. Foram 15 buscas em quatro bases, de 2018 a 2026, exigindo um termo do tema no título. Para testar as buscas, separei estudos que tinham de aparecer: dos quatro que continuam no escopo, elas acharam os três que estão no Scopus. E, como faço a seleção sozinho, vou triar de novo 32 registros sorteados, sem ver a primeira decisão, para medir a consistência.",
       "Guia de Kitchenham: divide a revisão em planejamento (questões e protocolo), condução (busca, seleção, avaliação de qualidade e extração dos dados) e relatório (síntese dos resultados).",
       "PRISMA 2020: padroniza o relato da revisão num fluxograma, da identificação dos registros e remoção de duplicatas até a triagem, a leitura completa e os estudos incluídos.")
 
@@ -853,7 +854,7 @@ for k, (cor, num, rot) in enumerate([(NAVY, "85", "federais"), (MID, "199", "est
     x0 = 7.85 + k * 1.45
     forma(s, x0, 5.45, 0.28, 0.28, cor)
     texto(s, x0 + 0.36, 5.33, 1.05, 0.55, [P(num, 18, True, NAVY), P(rot, 12, False, DARK)])
-notas(s, "Agora, os resultados preliminares, da preparação do estudo. Para montar a lista, busquei 21 termos ligados a serviço público na Google Play e depois o catálogo de cada publicador oficial. Foram 396 candidatos. Pelo nome jurídico de quem publica, ficaram 376 oficiais: 85 federais, 199 estaduais e 92 municipais. Saíram 20, de empresas privadas ou de contas de pessoa física. A lista é preliminar e será revista antes da coleta.")
+notas(s, "Agora, os resultados preliminares, da preparação do estudo. Para montar a lista, busquei 21 termos ligados a serviço público na Google Play e depois o catálogo de cada publicador oficial. Foram 590 aplicativos, e 396 tinham publicador classificado como órgão público. Pelo nome jurídico de quem publica, ficaram 376 oficiais: 85 federais, 199 estaduais e 92 municipais. Saíram 20, de empresas privadas ou de contas de pessoa física. A lista é preliminar e será revista antes da coleta.")
 
 # ---------------------------------------------------------------- 4.1.2 fonte dos pacotes (fundo 2)
 s = nova(2, "4.1.2 Fonte dos pacotes")
@@ -898,7 +899,7 @@ icone(s, "ok", "marinho", 1.1, 5.6, 0.45)
 texto(s, 1.75, 5.42, 10.55, 0.82, [R([("O que o piloto mostrou: ", 15, True, NAVY),
                                       ("o método de detecção muda a taxa. Por isso, o A, que procura o próprio código do SDK, é o candidato "
                                        "a detector principal, a confirmar com o orientador antes da coleta.", 14, False, DARK)], spacing=0.95)], anchor="m")
-notas(s, "No piloto, com 20 pacotes, as taxas dos detectores foram diferentes: 75% no A, 95% no B e 80% no C. O B achou mais porque procura domínios no texto do pacote: um link para o Google Maps bastou para ele apontar o Google Ads, enquanto o A não encontrou o SDK no código. O kappa entre os três foi 0,52, abaixo do meu limiar; sem esses casos, sobe para 0,69. Por isso, o A, que procura o próprio código do SDK, é o candidato a detector principal. Com só 20 pacotes, isso testa o instrumento, e não a hipótese.",
+notas(s, "No piloto, com 20 pacotes, as taxas dos detectores foram diferentes: 75% no A, 95% no B e 80% no C. O B achou mais porque procura domínios no texto do pacote: um link para o Google Maps bastou para ele apontar o Google Ads, enquanto o A não encontrou o SDK no código. O kappa entre os três foi 0,52, abaixo do meu limiar; sem as detecções do B que pareciam falsos positivos, sobe para 0,69. Por isso, o A, que procura o próprio código do SDK, é o candidato a detector principal. Com só 20 pacotes, isso testa o instrumento, e não a hipótese.",
       "LEMBRETE (não precisa falar). C usa só as categorias publicidade, análise de uso e impressão digital da Disconnect. Exodus Privacy: base aberta de rastreadores, com assinaturas de código e de rede. Disconnect: lista de domínios que coletam dados, separados por categoria. A revisão das 223 detecções usou a evidência dos próprios detectores e não é uma referência independente.")
 
 # ---------------------------------------------------------------- 4.1.5 andamento da revisão (fundo 13)
@@ -967,7 +968,7 @@ for k, frase in enumerate(["Problema definido.", "Método viável.", "Hipótese 
 forma(s, 1.0, 4.45, 11.4, 1.25, NAVY)
 texto(s, 1.25, 4.45, 10.9, 1.25, [R([("No Capstone II: ", 20, True, MID), ("medir a proporção de pares aplicativo–SDK sem declaração compatível e comparar o que os aplicativos públicos declaram com o que está dentro deles e, onde der para observar, com o que eles enviam.", 18, False, WHITE)], spacing=1.05)], anchor="m")
 texto(s, 1.0, 5.82, 6.0, 0.5, [P("Obrigado.", 24, True, NAVY)], anchor="m")
-notas(s, "Para concluir: o problema está definido, o método é viável, e a hipótese está pronta para ser testada no Capstone II. O foco é medir o quanto o que os aplicativos públicos declaram sobre os dados bate com o que está dentro deles e, onde der para observar, com o que eles enviam. Obrigado.")
+notas(s, "Para concluir: o problema está definido, o método é viável, e a hipótese está pronta para ser testada no Capstone II. O foco é medir o quanto o que os aplicativos públicos declaram sobre os dados bate com o que está dentro deles e, onde der para observar, com o que eles enviam. Obrigado, e fico à disposição para as perguntas.")
 
 # ================================================================ REFERÊNCIAS
 ACENTO = {"'": "\u0301", "`": "\u0300", "^": "\u0302", "~": "\u0303", '"': "\u0308"}

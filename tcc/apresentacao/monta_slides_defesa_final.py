@@ -25,7 +25,7 @@ from lxml import etree
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
-from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_TICK_MARK
+from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_TICK_LABEL_POSITION, XL_TICK_MARK
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.opc.constants import RELATIONSHIP_TYPE as RT
@@ -271,7 +271,14 @@ def sem_fundo(ch):
 
 def barras(sl, x, y, w, h, cats, vals, cores, rotulos, horizontal=True, maximo=None, tam_cat=15, tam_rot=15,
            gap=55, cor_txt=DARK, cor_rot=NAVY):
-    """Gráfico de barras nativo, de uma série, com cor e rótulo próprios em cada barra."""
+    """Gráfico de barras nativo, de uma série, com cor e rótulo próprios em cada barra.
+
+    Nas barras horizontais, os dados entram de baixo para cima (o primeiro item da lista fica no
+    topo) em vez de usar a inversão do eixo, que alguns programas ignoram; pelo mesmo motivo, o
+    eixo dos valores fica sem rótulos, marcas e linha, além de oculto.
+    """
+    if horizontal:
+        cats, vals, cores, rotulos = cats[::-1], vals[::-1], cores[::-1], rotulos[::-1]
     cd = CategoryChartData()
     cd.categories = cats
     cd.add_series("valores", vals)
@@ -298,6 +305,10 @@ def barras(sl, x, y, w, h, cats, vals, cores, rotulos, horizontal=True, maximo=N
         _fonte(dl.text_frame, tam_rot, True, cor_rot)
     va = ch.value_axis
     va.visible = False
+    va.tick_label_position = XL_TICK_LABEL_POSITION.NONE
+    va.major_tick_mark = XL_TICK_MARK.NONE
+    va.minor_tick_mark = XL_TICK_MARK.NONE
+    va.format.line.fill.background()
     va.has_major_gridlines = False
     va.minimum_scale = 0
     if maximo:
@@ -309,8 +320,6 @@ def barras(sl, x, y, w, h, cats, vals, cores, rotulos, horizontal=True, maximo=N
     ca.tick_labels.font.size = Pt(tam_cat)
     ca.tick_labels.font.name = FONT
     ca.tick_labels.font.color.rgb = cor_txt
-    if horizontal:
-        ca.reverse_order = True
     sem_fundo(ch)
     return ch
 

@@ -403,7 +403,7 @@ texto(s, 8.75, 2.6, 4.1, 2.4, [P("PROJETO CAPSTONE I", 20, True, WHITE, after=6)
                                P("Defesa final", 18, False, LIGHT, after=18),
                                P("Ciência da Computação", 16, False, PALE),
                                P("IDP · 2026", 16, False, PALE)])
-notas(s, "Bom dia. Meu nome é Claudio, e meu orientador é o professor Eduardo. Meu trabalho trata do rastreamento por terceiros nos aplicativos do governo brasileiro: quero descobrir que código de outras empresas está dentro deles e se o governo avisa o cidadão sobre isso.")
+notas(s, "Bom dia. Meu nome é Claudio, e meu orientador é o professor Eduardo. Meu trabalho é sobre os aplicativos do governo brasileiro. Quero descobrir que código de outras empresas existe dentro deles e se o governo avisa o cidadão sobre isso.")
 
 # ---------------------------------------------------------------- agenda (fundo 9)
 s = nova(9, "Agenda")
@@ -450,7 +450,7 @@ for i, (ic, a, b) in enumerate(caixas):
         forma(s, 10.4, cy + 0.83, 0.3, 0.26, MID, MSO_SHAPE.DOWN_ARROW)
     cy += 1.14
 texto(s, 8.75, 4.75, 3.6, 0.75, [P("Pergunta: em que medida esses SDKs estão declarados ao cidadão?", 15, True, WHITE, "c", spacing=1.05)], anchor="m")
-notas(s, "Hoje muita coisa do governo se resolve pelo celular. O Meu INSS e o Meu SUS Digital, por exemplo, passam de 50 milhões de instalações cada um. Esses aplicativos não têm só o código do órgão: trazem componentes prontos de outras empresas, os SDKs, para mapas, notificações e estatísticas de uso. Alguns desses SDKs coletam dados de quem usa. Um cuidado importante: o SDK estar no código não prova que ele enviou dados.")
+notas(s, "Hoje muita coisa do governo se resolve pelo celular. O Meu INSS e o Meu SUS Digital, por exemplo, passam de 50 milhões de instalações cada um. Esses aplicativos trazem componentes prontos de outras empresas, os SDKs, para mapas, notificações e estatísticas de uso. Alguns desses SDKs coletam dados de quem usa. Um cuidado desde já: achar o SDK no código não prova que ele enviou dados.")
 
 # ---------------------------------------------------------------- 1.1 problema (fundo 13)
 s = nova(13, "1.1 Problema de pesquisa")
@@ -470,7 +470,7 @@ for k, (ic, nome) in enumerate([("grafico", "estatísticas"), ("local", "mapas")
     texto(s, 7.45, y0, 1.95, 0.56, [P("SDK de " + nome, 14, True, NAVY)], anchor="m")
 forma(s, 9.75, 4.6, 2.45, 1.15, MID)
 texto(s, 9.85, 4.6, 2.25, 1.15, [P("= 3 pares", 22, True, WHITE, "c"), P("cada um classificado", 13, False, WHITE, "c")], anchor="m")
-notas(s, "O problema da pesquisa é: em que medida os SDKs de rastreamento dos aplicativos oficiais do governo estão declarados ao cidadão, na política de privacidade e na seção “Segurança dos dados” da Google Play? A unidade é o par aplicativo–SDK: cada SDK encontrado em cada aplicativo forma um par. Um aplicativo com três SDKs gera três pares, e cada par é classificado de acordo com as declarações.")
+notas(s, "A pergunta da pesquisa é esta: os SDKs de rastreamento que estão nos aplicativos do governo aparecem no que o aplicativo declara ao cidadão? Ou seja, na política de privacidade e na seção “Segurança dos dados” da Google Play. Para responder, eu conto pares aplicativo–SDK. Um aplicativo com três SDKs gera três pares, e cada par é classificado separadamente.")
 
 # ---------------------------------------------------------------- 1.2 justificativa (fundo 5)
 s = nova(5, "1.2 Justificativa")
@@ -486,7 +486,7 @@ for x0, w0, ic, cic, ccab, ctxt, cab, txt in colj:
     icone(s, ic, cic, x0, 1.95, 0.85)
     texto(s, x0, 3.0, w0, 0.55, [P(cab, 24, True, ccab)])
     texto(s, x0, 3.65, w0, 2.65, [P(txt, 17, False, ctxt, spacing=1.05)])
-notas(s, "Por que isso importa? Primeiro, pela lei e pelo cidadão: a LGPD protege dados sensíveis, como os de saúde, cobra finalidade pública, e o cidadão nem sempre tem alternativa ao aplicativo oficial. Segundo, pela soberania de dados: o rastreamento se concentra em poucas empresas estrangeiras, e depender delas reduz a margem do Estado para decidir sobre os dados dos seus próprios serviços. Terceiro, por uma razão de método: ferramentas diferentes acham quantidades diferentes de rastreadores, e é preciso medir isso.")
+notas(s, "Por que isso importa? Por três motivos. O primeiro é jurídico: a LGPD protege dados sensíveis, como os de saúde, e o cidadão nem sempre tem outra opção além do aplicativo oficial. O segundo é a soberania de dados: o rastreamento se concentra em poucas empresas estrangeiras, e depender delas reduz a margem do Estado para decidir sobre os dados dos seus serviços. O terceiro é de método: ferramentas diferentes acham quantidades diferentes de rastreadores, então é preciso medir essa diferença.")
 
 # ---------------------------------------------------------------- 1.3 objetivos (fundo 13)
 s = nova(13, "1.3 Objetivos")
@@ -510,7 +510,7 @@ for k, (letra, nome, ic, faz, res) in enumerate(objs):
     texto(s, x0 + 0.12, 4.66, CWo - 0.24, 0.95, [P(faz, 14, False, DARK, spacing=0.92)])
     forma(s, x0 + 0.12, 5.66, CWo - 0.24, 0.015, SILVER)
     texto(s, x0 + 0.12, 5.72, CWo - 0.24, 0.45, [P(res, 14, True, NAVY, spacing=0.92)])
-notas(s, "O objetivo geral é medir a proporção de pares aplicativo–SDK sem declaração compatível, à luz da LGPD. São cinco objetivos específicos. Primeiro, revisar os 376 aplicativos oficiais e medir quanto a classificação automática errou. Segundo, baixar a versão atual de cada aplicativo e listar os SDKs com três detectores. Terceiro, ler as declarações e classificar cada par; é daí que sai a proporção que testa a hipótese. Quarto, registrar o tráfego de uma parte dos aplicativos num emulador. Quinto, medir se os detectores concordam, com o kappa de Fleiss.")
+notas(s, "O objetivo geral é medir em quantos pares aplicativo–SDK não há declaração compatível, ou seja, nenhuma declaração que cubra o que o SDK coleta. São cinco objetivos específicos. Primeiro, revisar os 376 aplicativos oficiais e ver quanto a classificação automática errou. Segundo, baixar a versão atual de cada aplicativo e listar os SDKs com três detectores. Terceiro, ler as declarações e classificar cada par; é daí que sai o número que testa a hipótese. Quarto, registrar o tráfego de uma parte dos aplicativos num emulador. Quinto, medir se os três detectores concordam.")
 
 # ---------------------------------------------------------------- 1.4 hipótese (fundo 13)
 s = nova(13, "1.4 Hipótese")
@@ -563,7 +563,7 @@ for k, (art, txt) in enumerate([("Art. 6º, VI", "transparência ao titular"),
     texto(s, x0, y0, 1.15, 0.78, [P(art, 14, True, WHITE, "c")], anchor="m")
     texto(s, x0 + 1.28, y0, CWf - 1.28, 0.78, [P(txt, 14, False, DARK, spacing=0.95)], anchor="m")
 texto(s, x0, 6.3 - 0.0, CWf, 0.3, [P(f"LGPD {ref('brasil2018')}; guias da ANPD {ref('anpd2023', 'anpd2022')}", 12, False, GREY)])
-notas(s, "A fundamentação tem três partes. A primeira é o rastreamento por terceiros: SDKs que coletam dados de uso e permitem acompanhar o usuário entre serviços. Binns e colegas acharam empresas do Google em 88% dos aplicativos que analisaram. A segunda é a detecção: a análise estática examina o código sem rodar o aplicativo, e a dinâmica roda o aplicativo e observa o que ele envia. A terceira é a LGPD: ela exige que o órgão informe ao cidadão o que faz com os dados e com quem compartilha. Essa informação aparece em dois lugares: na política de privacidade e na seção “Segurança dos dados” da Google Play, que o próprio desenvolvedor preenche. São essas declarações que eu comparo com o que encontro no código.")
+notas(s, "A fundamentação tem três partes. A primeira é o rastreamento por terceiros: SDKs que coletam dados de uso e permitem acompanhar o usuário entre serviços. A segunda é a detecção: a análise estática examina o código sem rodar o aplicativo, e a dinâmica roda o aplicativo e observa o que ele envia. A terceira é a LGPD: ela exige que o órgão informe ao cidadão o que faz com os dados e com quem compartilha. Essa informação aparece em dois lugares: na política de privacidade e na seção “Segurança dos dados” da Google Play, que o próprio desenvolvedor preenche. São essas declarações que eu comparo com o que encontro no código.")
 
 # ---------------------------------------------------------------- 2.2 trabalhos correlatos (fundo 13)
 CAB_EST = ["Estudo", "O que buscavam", "O que foi feito", "Como foi feito", "Resultados"]
@@ -583,9 +583,9 @@ for parte, sub, linhas in [(1, "Rastreamento e declarações", est1), (2, "Aplic
     barra_titulo(s, f"TRABALHOS CORRELATOS ({parte}/2)", sub=sub, num="2.2")
     tabela(s, 0.65, 2.35, LARG_EST, CAB_EST, linhas, size=15, cab_size=15, alt_h=1.1)
     if parte == 1:
-        notas(s, "Nos trabalhos correlatos, separei seis estudos. Binns e colegas acharam rastreamento na maioria de 959 mil aplicativos, concentrado em poucas empresas. Kollnig e colegas compararam aplicativos de antes e de depois do GDPR, o regulamento europeu, e viram pouca mudança. E Andow e colegas, que citei na hipótese, compararam o que os aplicativos enviam com o que as políticas dizem; é dessa linha que vem o meu método.")
+        notas(s, "Nos trabalhos correlatos, destaco seis estudos: três neste slide e três no próximo. Binns e colegas acharam rastreamento na maioria de 959 mil aplicativos, concentrado em poucas empresas. Kollnig e colegas compararam aplicativos de antes e de depois do GDPR, a lei europeia de proteção de dados, e viram pouca mudança. E Andow e colegas compararam o que os aplicativos enviam com o que as políticas dizem. É dessa linha que vem o meu método.")
     else:
-        notas(s, "Os outros três estudaram aplicativos de governo. Samarasinghe e colegas examinaram 1.166 aplicativos de 71 países, mas o Brasil não aparece separado. Carlsson e colegas compararam o tráfego de 32 aplicativos públicos da Finlândia com as políticas e acharam divergências; é o estudo mais parecido com o meu. E Serrano e colegas acharam rastreadores em 402 de 595 aplicativos da COVID-19.")
+        notas(s, "Os outros três estudaram aplicativos de governo. Samarasinghe e colegas examinaram 1.166 aplicativos de 71 países, mas não mostram o Brasil separado. Carlsson e colegas compararam o tráfego de 32 aplicativos públicos da Finlândia com as políticas e acharam divergências; é o estudo mais parecido com o meu. E Serrano e colegas acharam rastreadores em 402 de 595 aplicativos da COVID-19.")
 
 # ---------------------------------------------------------------- 2.2 o que os estudos mostram, 1/2: rastreamento e detecção (fundo 13)
 s = nova(13, "2.2 O que os estudos mostram (1/2)")
@@ -598,7 +598,7 @@ w2, h2 = figura(s, "zhan2022_fig5", xa, 1.95, w=wa)
 texto(s, xa, 1.95 + h2 + 0.07, wa, 0.5, [P(f"Taxa de detecção de bibliotecas de cinco ferramentas, em aplicativos com um ou vários arquivos DEX: de 3% a 60%. Fonte: Zhan et al. {ref('zhan2022')}, Fig. 5.", 12, False, GREY, spacing=1.0)])
 forma(s, xa, 5.5, wa, 0.72, PALE)
 texto(s, xa + 0.15, 5.5, wa - 0.3, 0.72, [R([("Neste projeto: ", 14, True, NAVY), ("três detectores nos mesmos pacotes e a concordância entre eles medida pelo κ (Seção 3.4).", 14, False, DARK)], spacing=0.95)], anchor="m")
-notas(s, "Algumas figuras resumem o ponto. À esquerda, Kollnig e colegas: as mesmas empresas dominam o rastreamento antes e depois do GDPR. À direita, Zhan e colegas mostram que ferramentas de detecção chegam a taxas muito diferentes; por isso uso três detectores e meço a concordância entre eles.")
+notas(s, "Algumas figuras desses estudos ajudam a ver isso. À esquerda, de Kollnig e colegas: as mesmas empresas dominam o rastreamento antes e depois do GDPR. À direita, de Zhan e colegas: cinco ferramentas de detecção chegam a taxas que vão de 3% a 60%. Por isso eu uso três detectores e meço se eles concordam.")
 
 # ---------------------------------------------------------------- 2.2 o que os estudos mostram, 2/2: declarado × detectado (fundo 13)
 s = nova(13, "2.2 O que os estudos mostram (2/2)")
@@ -607,7 +607,7 @@ w, h = figura(s, "andow2020_fig1", 0.9, 1.95, w=11.55)
 texto(s, 0.9, 1.95 + h + 0.07, w, 0.4, [P(f"O PoliCheck classifica cada fluxo de dados como consistente (claro ou vago) ou não (omitido, incorreto ou ambíguo) com a política. Fonte: Andow et al. {ref('andow2020')}, Fig. 1.", 12, False, GREY, spacing=1.0)])
 forma(s, 0.9, 5.5, 11.55, 0.72, PALE)
 texto(s, 1.05, 5.5, 11.25, 0.72, [R([("Neste projeto: ", 14, True, NAVY), ("a mesma ideia, por par aplicativo–SDK: o que o SDK trata é comparado com a política de privacidade e a seção “Segurança dos dados” (Seção 3.5).", 14, False, DARK)], spacing=0.95)], anchor="m")
-notas(s, "E esta é a figura do PoliCheck, de Andow e colegas: cada fluxo de dados é classificado como consistente ou não com a política. A minha classificação segue essa ideia, por par aplicativo–SDK.")
+notas(s, "Esta outra figura é do PoliCheck, de Andow e colegas. Ele verifica, para cada fluxo de dados do aplicativo, se a política o declara direito ou não. A minha classificação segue essa ideia, só que para cada par aplicativo–SDK.")
 
 # ---------------------------------------------------------------- 2.2.4 lacuna e contribuição (fundo 13)
 s = nova(13, "2.2.4 Lacuna e contribuição")
@@ -691,7 +691,7 @@ forma(s, 0.9, 5.42, 7.35, 0.75, LIGHT)
 texto(s, 1.05, 5.42, 7.1, 0.75, [R([("Não quer dizer que o iPhone seja mais seguro: ", 14, True, NAVY), ("há rastreamento nas duas plataformas (figura). As versões iOS ficam como trabalho futuro.", 14, False, DARK)], spacing=0.95)], anchor="m")
 w, h = figura(s, "kollnig2022_fig6", 8.65, 1.95, h=3.75)
 texto(s, 8.5, 5.78, 3.95, 0.6, [P(f"Rastreamento no iOS e no Android, por empresa e país: concentrado em empresas dos EUA. Fonte: Kollnig et al. {ref('kollnig2022ios')}, Fig. 6.", 12, False, GREY, spacing=1.0)])
-notas(s, "Por que só Android? São três motivos. Primeiro, abrangência: segundo a StatCounter, o Android está em 73,76% dos celulares no Brasil. Segundo, acesso ao código: no iPhone, os aplicativos são criptografados e não há ferramenta pública para baixá-los em escala. Terceiro, a hipótese usa a seção “Segurança dos dados”, que só existe na Google Play. Isso não quer dizer que o iPhone seja mais seguro: a figura de Kollnig e colegas mostra rastreamento nas duas plataformas. O iOS fica como trabalho futuro.")
+notas(s, "Por que só Android? São três motivos. Primeiro, o alcance: o Android está em 73,76% dos celulares no Brasil. Segundo, o acesso ao código: no iPhone, os aplicativos são criptografados, e não há ferramenta pública para baixá-los em escala. Terceiro, a hipótese usa a seção “Segurança dos dados”, que só existe na Google Play. Isso não quer dizer que o iPhone seja mais seguro: a figura de Kollnig e colegas mostra rastreamento nas duas plataformas.")
 
 # ---------------------------------------------------------------- 3.4 detecção e kappa de Fleiss (fundo 13)
 s = nova(13, "3.4 Detecção dos SDKs e κ de Fleiss")
@@ -719,7 +719,7 @@ texto(s, 6.45, 3.85, 6.0, 1.1, [R([("Por que descontar o acaso? ", 14, True, NAV
                                    (" = igual ao acaso. Concordância alta não prova acerto: os três podem errar igual.", 14, False, DARK)], spacing=0.95)])
 texto(s, 1.6, 5.0, 6.0, 0.32, [P(f"ESCALA DE LANDIS E KOCH {ref('landis1977')}", 13, True, MID)])
 escala_landis(s, 1.6, 5.72, 10.85, h=0.45)
-notas(s, "Para achar os SDKs, uso três detectores: o A procura o código do SDK; o B, domínios no texto do pacote, os dois com a base do Exodus; e o C usa outra base, a da Disconnect. Assim, A contra B mostra o efeito do método, e B contra C, o da base. A concordância entre eles é medida pelo kappa de Fleiss, que desconta o acordo por acaso: se quase todo aplicativo tem rastreador, concordar é fácil. Meu limiar é 0,6, a passagem de moderada para substancial na escala de Landis e Koch.",
+notas(s, "Para achar os SDKs, uso três detectores. O A procura o código do SDK dentro do pacote. O B procura endereços de internet escritos no pacote. Os dois usam a mesma lista de rastreadores, a do Exodus. O C faz o mesmo que o B, mas com outra lista, a da Disconnect. Para medir se eles concordam, uso o kappa de Fleiss, que desconta o acordo por acaso: se quase todo aplicativo tem rastreador, concordar é fácil. Meu limiar é 0,6, que na escala de Landis e Koch já é substancial.",
       "LEMBRETE (não precisa falar). Fórmula por aplicativo: P i = soma de n ij vezes (n ij − 1), dividida por n vezes (n − 1), com n = 3 detectores e n ij = quantos deram a resposta j. P e = soma de p j ao quadrado, com p j = proporção de todas as respostas na categoria j. Junto do κ, reporto o IC95% e as concordâncias positiva e negativa, porque o κ fica instável quando quase todos os aplicativos estão na mesma categoria. Na revisão, a reclassificação às cegas da triagem usa o κ de Cohen, a versão para dois avaliadores, com a mesma escala.")
 
 # ---------------------------------------------------------------- 3.5 classificação das declarações (fundo 13)
@@ -751,7 +751,7 @@ texto(s, 8.45, 4.6, 3.9, 0.32, [P("As situações 4 e 5 ficam fora da conta", 12
 # viabilidade já verificada
 texto(s, 8.35, 5.25, 1.25, 0.7, [P("81,6%", 28, True, NAVY)], anchor="m")
 texto(s, 9.65, 5.2, 2.8, 0.8, [P("dos candidatos já têm política de privacidade acessível (323 de 396)", 13, False, DARK, spacing=1.0)], anchor="m")
-notas(s, "Esta é a parte central do teste. Para cada par, leio a política de privacidade e a seção “Segurança dos dados” e escolho uma de cinco situações: o SDK é citado pelo nome; o tipo de dado e a finalidade estão declarados, mesmo sem o nome; não há declaração compatível; a informação é genérica demais; ou a política não está disponível. A proporção é a terceira situação dividida pelas três primeiras; se der 10% ou mais, a hipótese se confirma. As duas últimas ficam à parte, para não inflar nem esconder o problema. Não citar o nome do SDK, sozinho, não conta como omissão.")
+notas(s, "Esta é a parte central. Para cada par, leio a política de privacidade e a seção “Segurança dos dados” e coloco o par numa de cinco situações. Um: a política cita o SDK pelo nome. Dois: não cita o nome, mas declara o tipo de dado e a finalidade. Três: os documentos existem, mas nada cobre o que o SDK coleta. Quatro: o texto é genérico demais para decidir. Cinco: a política não foi encontrada. A conta é simples: os pares da situação três divididos pelos das situações um, dois e três. Se der 10% ou mais, a hipótese se confirma. As situações quatro e cinco ficam fora da conta, para não inflar nem esconder o problema.")
 
 # ---------------------------------------------------------------- 3.8 protocolo da revisão sistemática (fundo 13)
 s = nova(13, "3.8 Protocolo da revisão sistemática")
@@ -829,7 +829,7 @@ texto(s, 1.45, YC + HC + len(crono) * HL + 0.1, XF - 1.45, 0.3,   # à direita d
       [R([("Marcos: ", 12, True, NAVY),
           ("plano de análise registrado antes da coleta (fev) · concordância dos três detectores (mar) · "
            "decisão sobre a H1, com o patamar de 10% (mai) · defesa (jun)", 12, False, GREY)])])
-notas(s, "A execução fica para o Capstone II. Em fevereiro, termino a revisão e reviso a lista de aplicativos, testando o download e o emulador. Em março, baixo os pacotes e rodo os detectores. Entre março e abril, classifico as declarações. Em abril, registro o tráfego da subamostra no emulador. Em maio, faço a análise e decido sobre a hipótese, avisando os órgãos se houver achado grave. Em junho, escrevo, publico os dados e defendo.")
+notas(s, "A execução fica para o Capstone II. Em fevereiro, termino a revisão, reviso a lista de aplicativos e testo o download e o emulador. Em março, baixo os pacotes e rodo os detectores. Entre março e abril, classifico as declarações. Em abril, registro o tráfego de uma parte dos aplicativos no emulador. Em maio, faço a análise, decido sobre a hipótese e aviso os órgãos se houver algum achado grave. Em junho, escrevo, publico os dados e apresento.")
 
 # ================================================================ 4 RESULTADOS E DISCUSSÃO
 
@@ -853,7 +853,7 @@ for k, (cor, num, rot) in enumerate([(NAVY, "85", "federais"), (MID, "199", "est
     x0 = 7.85 + k * 1.45
     forma(s, x0, 5.45, 0.28, 0.28, cor)
     texto(s, x0 + 0.36, 5.33, 1.05, 0.55, [P(num, 18, True, NAVY), P(rot, 12, False, DARK)])
-notas(s, "Agora, os resultados preliminares, da preparação do estudo. Para montar a lista, busquei 21 termos ligados a serviço público na Google Play e depois o catálogo de cada publicador oficial. Foram 590 aplicativos, e 396 tinham publicador classificado como órgão público. Pelo nome jurídico de quem publica, ficaram 376 oficiais: 85 federais, 199 estaduais e 92 municipais. Saíram 20, de empresas privadas ou de contas de pessoa física. A lista é preliminar e será revista antes da coleta.")
+notas(s, "Agora, os resultados preliminares, que vêm da preparação do estudo. Para montar a lista, pesquisei 21 termos ligados a serviço público na Google Play e depois o catálogo de cada órgão. Achei 590 aplicativos, e em 396 o publicador foi classificado automaticamente como órgão público. Conferindo o nome jurídico de cada publicador, ficaram 376 oficiais: 85 federais, 199 estaduais e 92 municipais. Os outros 20 eram de empresas privadas ou de pessoas físicas. A lista ainda será revista.")
 
 # ---------------------------------------------------------------- 4.1.2 fonte dos pacotes (fundo 2)
 s = nova(2, "4.1.2 Fonte dos pacotes")
@@ -873,7 +873,7 @@ for k, (ic, cab, txt) in enumerate(passos_c):
     y0 = 4.02 + k * 0.56
     icone(s, ic, "branco", 6.6, y0, 0.46, MID)
     texto(s, 7.2, y0 - 0.03, 5.25, 0.52, [R([(cab + ": ", 15, True, WHITE), (txt, 14, False, PALE)], spacing=0.95)], anchor="m")
-notas(s, "Na hora de buscar os pacotes, apareceu um problema. O AndroZoo, um acervo acadêmico, tinha só 92 dos 396 aplicativos do governo, 23,2%, contra 84,2% dos comerciais. Dependendo só dele, a maioria ficaria de fora. Por isso, a fonte principal será a versão atual da Google Play, que é a que o cidadão instala, baixada com o apkeep, uma ferramenta aberta, com uma conta criada só para a pesquisa. Registro o hash, a versão, a data e o motivo de cada falha. O AndroZoo fica para a reprodutibilidade.",
+notas(s, "Na hora de buscar os pacotes, apareceu um problema. O AndroZoo, um acervo acadêmico de aplicativos, tinha só 92 dos 396 aplicativos do governo, 23,2%, contra 84,2% dos comerciais. Por isso, a fonte principal será a versão atual da Google Play, que é a que o cidadão instala. Vou baixá-la com o apkeep, uma ferramenta aberta. Para cada aplicativo, registro o hash, a versão, a data e, se o download falhar, o motivo. O AndroZoo fica para quem quiser repetir o estudo com os mesmos arquivos.",
       "LEMBRETE (não precisa falar). Na mesma faixa de instalações, a razão de chances de um aplicativo do governo estar no acervo é 0,13 (IC95% de 0,07 a 0,24). Quando o aplicativo vem dividido em vários pacotes, guardo o APK base, que tem o código. O apkeep é da Electronic Frontier Foundation (EFF). Não redistribuo os pacotes.")
 
 # ---------------------------------------------------------------- 4.1.3 piloto dos detectores (fundo 13)
@@ -898,7 +898,7 @@ icone(s, "ok", "marinho", 1.1, 5.6, 0.45)
 texto(s, 1.75, 5.42, 10.55, 0.82, [R([("O que o piloto mostrou: ", 15, True, NAVY),
                                       ("o método de detecção muda a taxa. Por isso, o A, que procura o próprio código do SDK, é o candidato "
                                        "a detector principal, a confirmar com o orientador antes da coleta.", 14, False, DARK)], spacing=0.95)], anchor="m")
-notas(s, "No piloto, com 20 pacotes, as taxas dos detectores foram diferentes: 75% no A, 95% no B e 80% no C. O B achou mais porque procura domínios no texto do pacote: um link para o Google Maps bastou para ele apontar o Google Ads, enquanto o A não encontrou o SDK no código. O kappa entre os três foi 0,52, abaixo do meu limiar; sem as detecções do B que pareciam falsos positivos, sobe para 0,69. Por isso, o A, que procura o próprio código do SDK, é o candidato a detector principal. Com só 20 pacotes, isso testa o instrumento, e não a hipótese.",
+notas(s, "No piloto, testei os três detectores em 20 pacotes. O A achou rastreador em 75% deles, o B em 95% e o C em 80%. O B achou mais porque procura endereços escritos no pacote: um link para o Google Maps bastou para ele apontar o Google Ads, que o A não encontrou no código. A concordância entre os três foi 0,52, abaixo do meu limiar de 0,6. Tirando as detecções do B que pareciam falsos positivos, ela sobe para 0,69. Por isso, o A, que procura o próprio código do SDK, é o candidato a detector principal. Com só 20 pacotes, isso testa o instrumento, e não a hipótese.",
       "LEMBRETE (não precisa falar). C usa só as categorias publicidade, análise de uso e impressão digital da Disconnect. Exodus Privacy: base aberta de rastreadores, com assinaturas de código e de rede. Disconnect: lista de domínios que coletam dados, separados por categoria. A revisão das 223 detecções usou a evidência dos próprios detectores e não é uma referência independente.")
 
 # ---------------------------------------------------------------- 4.1.5 andamento da revisão (fundo 13)
@@ -923,7 +923,7 @@ barras(s, 7.3, 2.62, 5.2, 2.75, ["No escopo (I)", "No escopo (T)", "Fora do esco
        [NAVY, MID, SILVER, SILVER], ["70", "30", "27", "21"], maximo=80, tam_cat=13, tam_rot=14, gap=45)
 texto(s, 7.55, 5.42, 4.9, 0.95, [P("No escopo: declarado × feito e aplicativos de governo, 90 pela busca e 10 pela conferência "
                                    "do título e do resumo. I: indicação de inclusão; T: com dúvida.", 12, False, GREY, spacing=1.0)])
-notas(s, "Na revisão, fiz as buscas e a triagem. As buscas trouxeram 396 resultados, 312 sem repetidos, e pelo título e pelo resumo selecionei 148. Para concentrar a leitura no que a hipótese testa, restringi o escopo ao declarado contra o detectado e aos aplicativos de governo; dos que vieram das outras buscas, dez voltaram pelo título e pelo resumo, como os do Monitora Covid-19 e do Conecte SUS. Ficaram 100, sendo 70 com indicação de inclusão e 30 com dúvida. No Capstone II, os 30 com dúvida passam por uma segunda triagem, e a leitura completa começa pelos 70.")
+notas(s, "Na revisão, já fiz as buscas e a primeira triagem. As buscas trouxeram 396 resultados; sem os repetidos, 312. Lendo título e resumo, selecionei 148. Depois, para focar no que a hipótese testa, fiquei só com dois temas: a comparação entre o declarado e o detectado, e os aplicativos de governo. Ficaram 100: 70 com indicação de inclusão e 30 com dúvida, entre eles os estudos do Monitora Covid-19 e do Conecte SUS. No Capstone II, os 30 com dúvida passam por uma segunda triagem, e a leitura completa começa pelos 70.")
 
 # ---------------------------------------------------------------- 4.2 e 4.3 resultados esperados e limitações (fundo 13)
 s = nova(13, "4.2 e 4.3 Resultados esperados e limitações")
@@ -954,7 +954,7 @@ for k, (a, b) in enumerate(lim):
     forma(s, 6.95, y0, 5.5, 0.42, PALE)
     icone(s, "ok", "marinho", 7.03, y0 + 0.07, 0.28)
     texto(s, 7.41, y0, 5.0, 0.42, [P(b, 14, True, NAVY)], anchor="m")
-notas(s, "Ao final do Capstone II, espero ter a proporção de pares sem declaração, com a decisão sobre a hipótese, os destinos dos dados na subamostra e um conjunto de dados reprodutível. Sobre as limitações: achar o SDK no código não prova envio de dados, e por isso registro o tráfego de uma subamostra no emulador. As políticas falam de tipos de dados, e não do nome do SDK, então não citar o nome não conta como omissão. E uma divergência não prova infração à LGPD; é um indício.")
+notas(s, "Ao final do Capstone II, espero entregar a proporção de pares sem declaração, com a decisão sobre a hipótese; os destinos dos dados nos aplicativos observados no emulador; e um conjunto de dados que outras pessoas possam reproduzir. Das limitações, destaco três. Achar o SDK no código não prova que ele enviou dados; por isso observo o tráfego de uma parte dos aplicativos. As políticas falam de tipos de dados, e não do nome do SDK; por isso não citar o nome não conta como omissão. E uma divergência não prova infração à LGPD; é um indício.")
 
 # ================================================================ 5 CONCLUSÃO
 
@@ -967,7 +967,7 @@ for k, frase in enumerate(["Problema definido.", "Método viável.", "Hipótese 
 forma(s, 1.0, 4.45, 11.4, 1.25, NAVY)
 texto(s, 1.25, 4.45, 10.9, 1.25, [R([("No Capstone II: ", 20, True, MID), ("medir a proporção de pares aplicativo–SDK sem declaração compatível e comparar o que os aplicativos públicos declaram com o que está dentro deles e, onde der para observar, com o que eles enviam.", 18, False, WHITE)], spacing=1.05)], anchor="m")
 texto(s, 1.0, 5.82, 6.0, 0.5, [P("Obrigado.", 24, True, NAVY)], anchor="m")
-notas(s, "Para concluir: o problema está definido, o método é viável, e a hipótese está pronta para ser testada no Capstone II. O foco é medir o quanto o que os aplicativos públicos declaram sobre os dados bate com o que está dentro deles e, onde der para observar, com o que eles enviam. Obrigado, e fico à disposição para as perguntas.")
+notas(s, "Para concluir: o problema está definido, o método é viável e a hipótese está pronta para ser testada no Capstone II. Em uma frase: vou comparar o que os aplicativos do governo dizem ao cidadão sobre os dados com o que está dentro deles e, onde der para observar, com o que eles de fato enviam. Obrigado, e fico à disposição para as perguntas.")
 
 # ================================================================ REFERÊNCIAS
 ACENTO = {"'": "\u0301", "`": "\u0300", "^": "\u0302", "~": "\u0303", '"': "\u0308"}

@@ -4,7 +4,7 @@ Mesmo texto das notas do apresentador do arquivo `apresentacao-defesa-final.pptx
 
 ## Slide 1: Capa
 
-Bom dia. Meu nome é Claudio, e meu orientador é o professor Eduardo. Meu trabalho trata do rastreamento por terceiros nos aplicativos do governo brasileiro: quero descobrir que código de outras empresas está dentro deles e se o governo avisa o cidadão sobre isso.
+Bom dia. Meu nome é Claudio, e meu orientador é o professor Eduardo. Meu trabalho é sobre os aplicativos do governo brasileiro. Quero descobrir que código de outras empresas existe dentro deles e se o governo avisa o cidadão sobre isso.
 
 ## Slide 2: Agenda
 
@@ -12,19 +12,19 @@ A apresentação segue as cinco seções do texto: introdução, revisão biblio
 
 ## Slide 3: Motivação
 
-Hoje muita coisa do governo se resolve pelo celular. O Meu INSS e o Meu SUS Digital, por exemplo, passam de 50 milhões de instalações cada um. Esses aplicativos não têm só o código do órgão: trazem componentes prontos de outras empresas, os SDKs, para mapas, notificações e estatísticas de uso. Alguns desses SDKs coletam dados de quem usa. Um cuidado importante: o SDK estar no código não prova que ele enviou dados.
+Hoje muita coisa do governo se resolve pelo celular. O Meu INSS e o Meu SUS Digital, por exemplo, passam de 50 milhões de instalações cada um. Esses aplicativos trazem componentes prontos de outras empresas, os SDKs, para mapas, notificações e estatísticas de uso. Alguns desses SDKs coletam dados de quem usa. Um cuidado desde já: achar o SDK no código não prova que ele enviou dados.
 
 ## Slide 4: 1.1 Problema de pesquisa
 
-O problema da pesquisa é: em que medida os SDKs de rastreamento dos aplicativos oficiais do governo estão declarados ao cidadão, na política de privacidade e na seção “Segurança dos dados” da Google Play? A unidade é o par aplicativo–SDK: cada SDK encontrado em cada aplicativo forma um par. Um aplicativo com três SDKs gera três pares, e cada par é classificado de acordo com as declarações.
+A pergunta da pesquisa é esta: os SDKs de rastreamento que estão nos aplicativos do governo aparecem no que o aplicativo declara ao cidadão? Ou seja, na política de privacidade e na seção “Segurança dos dados” da Google Play. Para responder, eu conto pares aplicativo–SDK. Um aplicativo com três SDKs gera três pares, e cada par é classificado separadamente.
 
 ## Slide 5: 1.2 Justificativa
 
-Por que isso importa? Primeiro, pela lei e pelo cidadão: a LGPD protege dados sensíveis, como os de saúde, cobra finalidade pública, e o cidadão nem sempre tem alternativa ao aplicativo oficial. Segundo, pela soberania de dados: o rastreamento se concentra em poucas empresas estrangeiras, e depender delas reduz a margem do Estado para decidir sobre os dados dos seus próprios serviços. Terceiro, por uma razão de método: ferramentas diferentes acham quantidades diferentes de rastreadores, e é preciso medir isso.
+Por que isso importa? Por três motivos. O primeiro é jurídico: a LGPD protege dados sensíveis, como os de saúde, e o cidadão nem sempre tem outra opção além do aplicativo oficial. O segundo é a soberania de dados: o rastreamento se concentra em poucas empresas estrangeiras, e depender delas reduz a margem do Estado para decidir sobre os dados dos seus serviços. O terceiro é de método: ferramentas diferentes acham quantidades diferentes de rastreadores, então é preciso medir essa diferença.
 
 ## Slide 6: 1.3 Objetivos
 
-O objetivo geral é medir a proporção de pares aplicativo–SDK sem declaração compatível, à luz da LGPD. São cinco objetivos específicos. Primeiro, revisar os 376 aplicativos oficiais e medir quanto a classificação automática errou. Segundo, baixar a versão atual de cada aplicativo e listar os SDKs com três detectores. Terceiro, ler as declarações e classificar cada par; é daí que sai a proporção que testa a hipótese. Quarto, registrar o tráfego de uma parte dos aplicativos num emulador. Quinto, medir se os detectores concordam, com o kappa de Fleiss.
+O objetivo geral é medir em quantos pares aplicativo–SDK não há declaração compatível, ou seja, nenhuma declaração que cubra o que o SDK coleta. São cinco objetivos específicos. Primeiro, revisar os 376 aplicativos oficiais e ver quanto a classificação automática errou. Segundo, baixar a versão atual de cada aplicativo e listar os SDKs com três detectores. Terceiro, ler as declarações e classificar cada par; é daí que sai o número que testa a hipótese. Quarto, registrar o tráfego de uma parte dos aplicativos num emulador. Quinto, medir se os três detectores concordam.
 
 ## Slide 7: 1.4 Hipótese
 
@@ -34,23 +34,23 @@ LEMBRETE (não precisa falar). Como analiso todos os aplicativos oficiais, e nã
 
 ## Slide 8: 2.1 Fundamentação teórica
 
-A fundamentação tem três partes. A primeira é o rastreamento por terceiros: SDKs que coletam dados de uso e permitem acompanhar o usuário entre serviços. Binns e colegas acharam empresas do Google em 88% dos aplicativos que analisaram. A segunda é a detecção: a análise estática examina o código sem rodar o aplicativo, e a dinâmica roda o aplicativo e observa o que ele envia. A terceira é a LGPD: ela exige que o órgão informe ao cidadão o que faz com os dados e com quem compartilha. Essa informação aparece em dois lugares: na política de privacidade e na seção “Segurança dos dados” da Google Play, que o próprio desenvolvedor preenche. São essas declarações que eu comparo com o que encontro no código.
+A fundamentação tem três partes. A primeira é o rastreamento por terceiros: SDKs que coletam dados de uso e permitem acompanhar o usuário entre serviços. A segunda é a detecção: a análise estática examina o código sem rodar o aplicativo, e a dinâmica roda o aplicativo e observa o que ele envia. A terceira é a LGPD: ela exige que o órgão informe ao cidadão o que faz com os dados e com quem compartilha. Essa informação aparece em dois lugares: na política de privacidade e na seção “Segurança dos dados” da Google Play, que o próprio desenvolvedor preenche. São essas declarações que eu comparo com o que encontro no código.
 
 ## Slide 9: 2.2 Trabalhos correlatos (1/2)
 
-Nos trabalhos correlatos, separei seis estudos. Binns e colegas acharam rastreamento na maioria de 959 mil aplicativos, concentrado em poucas empresas. Kollnig e colegas compararam aplicativos de antes e de depois do GDPR, o regulamento europeu, e viram pouca mudança. E Andow e colegas, que citei na hipótese, compararam o que os aplicativos enviam com o que as políticas dizem; é dessa linha que vem o meu método.
+Nos trabalhos correlatos, destaco seis estudos: três neste slide e três no próximo. Binns e colegas acharam rastreamento na maioria de 959 mil aplicativos, concentrado em poucas empresas. Kollnig e colegas compararam aplicativos de antes e de depois do GDPR, a lei europeia de proteção de dados, e viram pouca mudança. E Andow e colegas compararam o que os aplicativos enviam com o que as políticas dizem. É dessa linha que vem o meu método.
 
 ## Slide 10: 2.2 Trabalhos correlatos (2/2)
 
-Os outros três estudaram aplicativos de governo. Samarasinghe e colegas examinaram 1.166 aplicativos de 71 países, mas o Brasil não aparece separado. Carlsson e colegas compararam o tráfego de 32 aplicativos públicos da Finlândia com as políticas e acharam divergências; é o estudo mais parecido com o meu. E Serrano e colegas acharam rastreadores em 402 de 595 aplicativos da COVID-19.
+Os outros três estudaram aplicativos de governo. Samarasinghe e colegas examinaram 1.166 aplicativos de 71 países, mas não mostram o Brasil separado. Carlsson e colegas compararam o tráfego de 32 aplicativos públicos da Finlândia com as políticas e acharam divergências; é o estudo mais parecido com o meu. E Serrano e colegas acharam rastreadores em 402 de 595 aplicativos da COVID-19.
 
 ## Slide 11: 2.2 O que os estudos mostram (1/2)
 
-Algumas figuras resumem o ponto. À esquerda, Kollnig e colegas: as mesmas empresas dominam o rastreamento antes e depois do GDPR. À direita, Zhan e colegas mostram que ferramentas de detecção chegam a taxas muito diferentes; por isso uso três detectores e meço a concordância entre eles.
+Algumas figuras desses estudos ajudam a ver isso. À esquerda, de Kollnig e colegas: as mesmas empresas dominam o rastreamento antes e depois do GDPR. À direita, de Zhan e colegas: cinco ferramentas de detecção chegam a taxas que vão de 3% a 60%. Por isso eu uso três detectores e meço se eles concordam.
 
 ## Slide 12: 2.2 O que os estudos mostram (2/2)
 
-E esta é a figura do PoliCheck, de Andow e colegas: cada fluxo de dados é classificado como consistente ou não com a política. A minha classificação segue essa ideia, por par aplicativo–SDK.
+Esta outra figura é do PoliCheck, de Andow e colegas. Ele verifica, para cada fluxo de dados do aplicativo, se a política o declara direito ou não. A minha classificação segue essa ideia, só que para cada par aplicativo–SDK.
 
 ## Slide 13: 2.2.4 Lacuna e contribuição
 
@@ -62,17 +62,17 @@ O estudo é quantitativo e observacional, em seis etapas, cada uma ligada a um o
 
 ## Slide 15: 3.1 Por que só Android
 
-Por que só Android? São três motivos. Primeiro, abrangência: segundo a StatCounter, o Android está em 73,76% dos celulares no Brasil. Segundo, acesso ao código: no iPhone, os aplicativos são criptografados e não há ferramenta pública para baixá-los em escala. Terceiro, a hipótese usa a seção “Segurança dos dados”, que só existe na Google Play. Isso não quer dizer que o iPhone seja mais seguro: a figura de Kollnig e colegas mostra rastreamento nas duas plataformas. O iOS fica como trabalho futuro.
+Por que só Android? São três motivos. Primeiro, o alcance: o Android está em 73,76% dos celulares no Brasil. Segundo, o acesso ao código: no iPhone, os aplicativos são criptografados, e não há ferramenta pública para baixá-los em escala. Terceiro, a hipótese usa a seção “Segurança dos dados”, que só existe na Google Play. Isso não quer dizer que o iPhone seja mais seguro: a figura de Kollnig e colegas mostra rastreamento nas duas plataformas.
 
 ## Slide 16: 3.4 Detecção dos SDKs e κ de Fleiss
 
-Para achar os SDKs, uso três detectores: o A procura o código do SDK; o B, domínios no texto do pacote, os dois com a base do Exodus; e o C usa outra base, a da Disconnect. Assim, A contra B mostra o efeito do método, e B contra C, o da base. A concordância entre eles é medida pelo kappa de Fleiss, que desconta o acordo por acaso: se quase todo aplicativo tem rastreador, concordar é fácil. Meu limiar é 0,6, a passagem de moderada para substancial na escala de Landis e Koch.
+Para achar os SDKs, uso três detectores. O A procura o código do SDK dentro do pacote. O B procura endereços de internet escritos no pacote. Os dois usam a mesma lista de rastreadores, a do Exodus. O C faz o mesmo que o B, mas com outra lista, a da Disconnect. Para medir se eles concordam, uso o kappa de Fleiss, que desconta o acordo por acaso: se quase todo aplicativo tem rastreador, concordar é fácil. Meu limiar é 0,6, que na escala de Landis e Koch já é substancial.
 
 LEMBRETE (não precisa falar). Fórmula por aplicativo: P i = soma de n ij vezes (n ij − 1), dividida por n vezes (n − 1), com n = 3 detectores e n ij = quantos deram a resposta j. P e = soma de p j ao quadrado, com p j = proporção de todas as respostas na categoria j. Junto do κ, reporto o IC95% e as concordâncias positiva e negativa, porque o κ fica instável quando quase todos os aplicativos estão na mesma categoria. Na revisão, a reclassificação às cegas da triagem usa o κ de Cohen, a versão para dois avaliadores, com a mesma escala.
 
 ## Slide 17: 3.5 Classificação das declarações
 
-Esta é a parte central do teste. Para cada par, leio a política de privacidade e a seção “Segurança dos dados” e escolho uma de cinco situações: o SDK é citado pelo nome; o tipo de dado e a finalidade estão declarados, mesmo sem o nome; não há declaração compatível; a informação é genérica demais; ou a política não está disponível. A proporção é a terceira situação dividida pelas três primeiras; se der 10% ou mais, a hipótese se confirma. As duas últimas ficam à parte, para não inflar nem esconder o problema. Não citar o nome do SDK, sozinho, não conta como omissão.
+Esta é a parte central. Para cada par, leio a política de privacidade e a seção “Segurança dos dados” e coloco o par numa de cinco situações. Um: a política cita o SDK pelo nome. Dois: não cita o nome, mas declara o tipo de dado e a finalidade. Três: os documentos existem, mas nada cobre o que o SDK coleta. Quatro: o texto é genérico demais para decidir. Cinco: a política não foi encontrada. A conta é simples: os pares da situação três divididos pelos das situações um, dois e três. Se der 10% ou mais, a hipótese se confirma. As situações quatro e cinco ficam fora da conta, para não inflar nem esconder o problema.
 
 ## Slide 18: 3.8 Protocolo da revisão sistemática
 
@@ -82,35 +82,35 @@ LEMBRETE (não precisa falar). Se perguntarem: o guia de Kitchenham divide a rev
 
 ## Slide 19: 3.11 Cronograma do Capstone II
 
-A execução fica para o Capstone II. Em fevereiro, termino a revisão e reviso a lista de aplicativos, testando o download e o emulador. Em março, baixo os pacotes e rodo os detectores. Entre março e abril, classifico as declarações. Em abril, registro o tráfego da subamostra no emulador. Em maio, faço a análise e decido sobre a hipótese, avisando os órgãos se houver achado grave. Em junho, escrevo, publico os dados e defendo.
+A execução fica para o Capstone II. Em fevereiro, termino a revisão, reviso a lista de aplicativos e testo o download e o emulador. Em março, baixo os pacotes e rodo os detectores. Entre março e abril, classifico as declarações. Em abril, registro o tráfego de uma parte dos aplicativos no emulador. Em maio, faço a análise, decido sobre a hipótese e aviso os órgãos se houver algum achado grave. Em junho, escrevo, publico os dados e apresento.
 
 ## Slide 20: 4.1.1 Aplicativos selecionados
 
-Agora, os resultados preliminares, da preparação do estudo. Para montar a lista, busquei 21 termos ligados a serviço público na Google Play e depois o catálogo de cada publicador oficial. Foram 590 aplicativos, e 396 tinham publicador classificado como órgão público. Pelo nome jurídico de quem publica, ficaram 376 oficiais: 85 federais, 199 estaduais e 92 municipais. Saíram 20, de empresas privadas ou de contas de pessoa física. A lista é preliminar e será revista antes da coleta.
+Agora, os resultados preliminares, que vêm da preparação do estudo. Para montar a lista, pesquisei 21 termos ligados a serviço público na Google Play e depois o catálogo de cada órgão. Achei 590 aplicativos, e em 396 o publicador foi classificado automaticamente como órgão público. Conferindo o nome jurídico de cada publicador, ficaram 376 oficiais: 85 federais, 199 estaduais e 92 municipais. Os outros 20 eram de empresas privadas ou de pessoas físicas. A lista ainda será revista.
 
 ## Slide 21: 4.1.2 Fonte dos pacotes
 
-Na hora de buscar os pacotes, apareceu um problema. O AndroZoo, um acervo acadêmico, tinha só 92 dos 396 aplicativos do governo, 23,2%, contra 84,2% dos comerciais. Dependendo só dele, a maioria ficaria de fora. Por isso, a fonte principal será a versão atual da Google Play, que é a que o cidadão instala, baixada com o apkeep, uma ferramenta aberta, com uma conta criada só para a pesquisa. Registro o hash, a versão, a data e o motivo de cada falha. O AndroZoo fica para a reprodutibilidade.
+Na hora de buscar os pacotes, apareceu um problema. O AndroZoo, um acervo acadêmico de aplicativos, tinha só 92 dos 396 aplicativos do governo, 23,2%, contra 84,2% dos comerciais. Por isso, a fonte principal será a versão atual da Google Play, que é a que o cidadão instala. Vou baixá-la com o apkeep, uma ferramenta aberta. Para cada aplicativo, registro o hash, a versão, a data e, se o download falhar, o motivo. O AndroZoo fica para quem quiser repetir o estudo com os mesmos arquivos.
 
 LEMBRETE (não precisa falar). Na mesma faixa de instalações, a razão de chances de um aplicativo do governo estar no acervo é 0,13 (IC95% de 0,07 a 0,24). Quando o aplicativo vem dividido em vários pacotes, guardo o APK base, que tem o código. O apkeep é da Electronic Frontier Foundation (EFF). Não redistribuo os pacotes.
 
 ## Slide 22: 4.1.3 Piloto dos detectores
 
-No piloto, com 20 pacotes, as taxas dos detectores foram diferentes: 75% no A, 95% no B e 80% no C. O B achou mais porque procura domínios no texto do pacote: um link para o Google Maps bastou para ele apontar o Google Ads, enquanto o A não encontrou o SDK no código. O kappa entre os três foi 0,52, abaixo do meu limiar; sem as detecções do B que pareciam falsos positivos, sobe para 0,69. Por isso, o A, que procura o próprio código do SDK, é o candidato a detector principal. Com só 20 pacotes, isso testa o instrumento, e não a hipótese.
+No piloto, testei os três detectores em 20 pacotes. O A achou rastreador em 75% deles, o B em 95% e o C em 80%. O B achou mais porque procura endereços escritos no pacote: um link para o Google Maps bastou para ele apontar o Google Ads, que o A não encontrou no código. A concordância entre os três foi 0,52, abaixo do meu limiar de 0,6. Tirando as detecções do B que pareciam falsos positivos, ela sobe para 0,69. Por isso, o A, que procura o próprio código do SDK, é o candidato a detector principal. Com só 20 pacotes, isso testa o instrumento, e não a hipótese.
 
 LEMBRETE (não precisa falar). C usa só as categorias publicidade, análise de uso e impressão digital da Disconnect. Exodus Privacy: base aberta de rastreadores, com assinaturas de código e de rede. Disconnect: lista de domínios que coletam dados, separados por categoria. A revisão das 223 detecções usou a evidência dos próprios detectores e não é uma referência independente.
 
 ## Slide 23: 4.1.5 Andamento da revisão sistemática
 
-Na revisão, fiz as buscas e a triagem. As buscas trouxeram 396 resultados, 312 sem repetidos, e pelo título e pelo resumo selecionei 148. Para concentrar a leitura no que a hipótese testa, restringi o escopo ao declarado contra o detectado e aos aplicativos de governo; dos que vieram das outras buscas, dez voltaram pelo título e pelo resumo, como os do Monitora Covid-19 e do Conecte SUS. Ficaram 100, sendo 70 com indicação de inclusão e 30 com dúvida. No Capstone II, os 30 com dúvida passam por uma segunda triagem, e a leitura completa começa pelos 70.
+Na revisão, já fiz as buscas e a primeira triagem. As buscas trouxeram 396 resultados; sem os repetidos, 312. Lendo título e resumo, selecionei 148. Depois, para focar no que a hipótese testa, fiquei só com dois temas: a comparação entre o declarado e o detectado, e os aplicativos de governo. Ficaram 100: 70 com indicação de inclusão e 30 com dúvida, entre eles os estudos do Monitora Covid-19 e do Conecte SUS. No Capstone II, os 30 com dúvida passam por uma segunda triagem, e a leitura completa começa pelos 70.
 
 ## Slide 24: 4.2 e 4.3 Resultados esperados e limitações
 
-Ao final do Capstone II, espero ter a proporção de pares sem declaração, com a decisão sobre a hipótese, os destinos dos dados na subamostra e um conjunto de dados reprodutível. Sobre as limitações: achar o SDK no código não prova envio de dados, e por isso registro o tráfego de uma subamostra no emulador. As políticas falam de tipos de dados, e não do nome do SDK, então não citar o nome não conta como omissão. E uma divergência não prova infração à LGPD; é um indício.
+Ao final do Capstone II, espero entregar a proporção de pares sem declaração, com a decisão sobre a hipótese; os destinos dos dados nos aplicativos observados no emulador; e um conjunto de dados que outras pessoas possam reproduzir. Das limitações, destaco três. Achar o SDK no código não prova que ele enviou dados; por isso observo o tráfego de uma parte dos aplicativos. As políticas falam de tipos de dados, e não do nome do SDK; por isso não citar o nome não conta como omissão. E uma divergência não prova infração à LGPD; é um indício.
 
 ## Slide 25: 5 Conclusão
 
-Para concluir: o problema está definido, o método é viável, e a hipótese está pronta para ser testada no Capstone II. O foco é medir o quanto o que os aplicativos públicos declaram sobre os dados bate com o que está dentro deles e, onde der para observar, com o que eles enviam. Obrigado, e fico à disposição para as perguntas.
+Para concluir: o problema está definido, o método é viável e a hipótese está pronta para ser testada no Capstone II. Em uma frase: vou comparar o que os aplicativos do governo dizem ao cidadão sobre os dados com o que está dentro deles e, onde der para observar, com o que eles de fato enviam. Obrigado, e fico à disposição para as perguntas.
 
 ## Slide 26: Referências
 

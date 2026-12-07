@@ -28,13 +28,13 @@ O objetivo geral é medir a proporção de pares aplicativo–SDK sem declaraç�
 
 ## Slide 7: 1.4 Hipótese
 
-A pesquisa tem uma hipótese só, construída a partir da literatura. Andow e colegas analisaram quase 14 mil aplicativos e viram que até 42,4% omitiam ou declaravam errado para onde iam dados sensíveis. Samarasinghe e colegas, em 1.166 aplicativos de governo, viram que 27% enviavam informações sensíveis a terceiros ou sem criptografia. Carlsson e colegas, na Finlândia, e Kollnig e colegas, no Android e no iOS, também apontaram divergências e falta de transparência. Daí a hipótese: pelo menos 10% dos pares aplicativo–SDK não terão declaração compatível; ela se confirma se a proporção for de 10% ou mais. O patamar foi fixado antes de qualquer dado e é baixo de propósito: aquelas taxas contam aplicativos, e eu conto pares.
+Minha hipótese vem da literatura. Andow e colegas viram que até 42% dos aplicativos não declaravam direito para onde iam os dados sensíveis. Samarasinghe e colegas, só com aplicativos de governo, viram 27% enviando informações sensíveis a terceiros ou sem criptografia. Então a hipótese é esta: em pelo menos 10% dos pares aplicativo–SDK, o que o SDK coleta não vai estar declarado, nem na política de privacidade, nem na seção “Segurança dos dados”. Os 10% ficam abaixo daqueles estudos de propósito. Eles contam o aplicativo inteiro, e eu conto cada SDK separado: um aplicativo com um SDK não declarado entre cinco conta inteiro para eles, mas para mim é um em cinco. E esse número foi fixado antes de eu olhar qualquer dado.
 
 LEMBRETE (não precisa falar). Como analiso todos os aplicativos oficiais, e não uma amostra, a decisão usa a proporção encontrada. O intervalo de confiança de 95% só mostra a precisão; ele é calculado agrupando por aplicativo, porque os pares do mesmo aplicativo usam a mesma política. Se der menos de 10%, só dá para dizer que ficou abaixo do meu patamar, não que o governo é mais transparente que nos outros estudos. O 10% é um critério do estudo, não um limite da LGPD.
 
 ## Slide 8: 2.1 Fundamentação teórica
 
-Na fundamentação, três conceitos. O rastreamento por terceiros: SDKs que coletam dados de uso e permitem acompanhar o usuário; Binns e colegas acharam empresas do grupo do Google em 88% dos aplicativos, e todas as maiores são dos Estados Unidos. A detecção: a análise estática olha o código, e a dinâmica observa o tráfego. E a LGPD, que exige transparência, informação sobre o compartilhamento e, no poder público, a publicação da finalidade e das práticas. Na prática, essa transparência chega ao cidadão pela política de privacidade e pela seção “Segurança dos dados”, que o próprio desenvolvedor preenche e que a revisão do Google não foi feita para conferir; é isso que eu comparo com o que está no pacote.
+A fundamentação tem três partes. A primeira é o rastreamento por terceiros: SDKs que coletam dados de uso e permitem acompanhar o usuário entre serviços. Binns e colegas acharam empresas do Google em 88% dos aplicativos que analisaram. A segunda é a detecção: a análise estática examina o código sem rodar o aplicativo, e a dinâmica roda o aplicativo e observa o que ele envia. A terceira é a LGPD: ela exige que o órgão informe ao cidadão o que faz com os dados e com quem compartilha. Essa informação aparece em dois lugares: na política de privacidade e na seção “Segurança dos dados” da Google Play, que o próprio desenvolvedor preenche. São essas declarações que eu comparo com o que encontro no código.
 
 ## Slide 9: 2.2 Trabalhos correlatos (1/2)
 
@@ -54,11 +54,11 @@ E esta é a figura do PoliCheck, de Andow e colegas: cada fluxo de dados é clas
 
 ## Slide 13: 2.2.4 Lacuna e contribuição
 
-Juntando esses estudos, aparecem três lacunas, e cada uma vira uma contribuição. Primeiro, o caso brasileiro: há estudos de um aplicativo por vez, mas ninguém mediu o conjunto; o trabalho analisa os 376 aplicativos classificados como oficiais, das três esferas. Segundo, o confronto entre o declarado e o encontrado já foi feito em outros contextos, mas não aqui; o trabalho classifica cada par e testa a hipótese. Terceiro, o instrumento: o trabalho mede quanto o resultado depende do detector.
+Juntando esses estudos, vejo três lacunas, e o trabalho responde a cada uma. Primeira: no Brasil, os estudos olham um aplicativo por vez, como o Monitora Covid-19 ou o Conecte SUS; ninguém mediu o conjunto. Eu vou analisar os 376 aplicativos oficiais, federais, estaduais e municipais. Segunda: comparar o que o aplicativo declara com o que ele contém já foi feito com aplicativos comerciais e na Finlândia, mas não no governo brasileiro. Eu faço essa comparação para cada par. Terceira: ferramentas diferentes dão resultados diferentes. Eu vou medir quanto o resultado muda conforme o detector.
 
 ## Slide 14: 3 Etapas do método
 
-O estudo é quantitativo e observacional, em seis etapas, e cada uma atende a um objetivo. Primeiro, a seleção dos aplicativos. Depois, o download da versão atual, com o hash, que é a impressão digital do arquivo. Em seguida, a detecção dos SDKs com três detectores e a classificação das declarações. A quinta etapa observa o tráfego de uma parte dos aplicativos num emulador Android, com o mitmproxy, que registra as conexões. Por fim, a análise estatística decide a hipótese.
+O estudo é quantitativo e observacional, em seis etapas, cada uma ligada a um objetivo: seleção dos aplicativos, download, detecção dos SDKs, classificação das declarações, tráfego e análise estatística. Dois termos técnicos: o hash é a impressão digital do arquivo baixado, e o mitmproxy registra as conexões do aplicativo no emulador.
 
 ## Slide 15: 3.1 Por que só Android
 
@@ -76,11 +76,9 @@ Esta é a parte central do teste. Para cada par, leio a política de privacidade
 
 ## Slide 18: 3.8 Protocolo da revisão sistemática
 
-Para a literatura, estou fazendo uma revisão sistemática, uma busca planejada e documentada. Segui o guia de Kitchenham: antes de buscar, escrevi um protocolo com as perguntas, as bases, as palavras de busca e os critérios; e o resultado segue o PRISMA 2020. Foram 15 buscas em quatro bases, de 2018 a 2026, exigindo um termo do tema no título. Para testar as buscas, separei estudos que tinham de aparecer: dos quatro que continuam no escopo, elas acharam os três que estão no Scopus. E, como faço a seleção sozinho, vou triar de novo 32 registros sorteados, sem ver a primeira decisão, para medir a consistência.
+Para a literatura, estou fazendo uma revisão sistemática, que é uma busca planejada e registrada passo a passo. Antes de buscar, escrevi um protocolo com as perguntas, as bases, as palavras de busca e os critérios, seguindo o guia de Kitchenham, e o resultado vai num fluxograma padrão, o PRISMA. Fiz 15 buscas em quatro bases, de 2018 a 2026. Para testar as buscas, separei estudos que elas tinham de encontrar, e elas acharam todos os que estão no Scopus. Como faço a seleção sozinho, no Capstone II vou repetir a triagem de 32 registros sorteados, sem olhar a minha primeira decisão, para ver se chego ao mesmo resultado.
 
-Guia de Kitchenham: divide a revisão em planejamento (questões e protocolo), condução (busca, seleção, avaliação de qualidade e extração dos dados) e relatório (síntese dos resultados).
-
-PRISMA 2020: padroniza o relato da revisão num fluxograma, da identificação dos registros e remoção de duplicatas até a triagem, a leitura completa e os estudos incluídos.
+LEMBRETE (não precisa falar). Se perguntarem: o guia de Kitchenham divide a revisão em planejamento (questões e protocolo), condução (busca, seleção, avaliação de qualidade e extração dos dados) e relatório; o PRISMA 2020 padroniza o fluxograma, da identificação dos registros e da remoção de duplicatas até a triagem, a leitura completa e os estudos incluídos. Dos quatro estudos de controle no escopo, as buscas acharam os três indexados pelo Scopus; o quarto não está nessa base.
 
 ## Slide 19: 3.11 Cronograma do Capstone II
 
